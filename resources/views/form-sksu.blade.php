@@ -75,7 +75,9 @@
                 <p class="form-copy">Pilih jenis pelaporan bulanan atau ajukan pembaruan profil.</p>
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">
                     <template x-for="option in currentOptions" :key="option.value">
-                        <button type="button" @click="reportType = option.value; if (option.value === 'disability') { placementType = 'AKSUS'; } else if (placementType === 'AKSUS') { placementType = 'AKL'; onPlacementTypeChange(); } step = 3" class="choice-card flex items-start gap-4 text-left">
+                        <button type="button"
+                                @click="reportType = option.value; if (option.value === 'disability') { placementType = 'AKSUS'; } else if (placementType === 'AKSUS') { placementType = 'AKL'; onPlacementTypeChange(); } step = 3"
+                                class="choice-card flex items-start gap-4 text-left">
                             <span class="mt-1 grid size-9 shrink-0 place-items-center rounded-full border-2 border-blue-100 text-[#0d5594]">
                                 <x-icon name="arrow" class="size-4" />
                             </span>
@@ -95,7 +97,12 @@
                 <input type="hidden" name="reportType" :value="reportType">
                 <input type="hidden" name="vacancyItemsJson" :value="JSON.stringify(vacancyItems)">
 
-                <button type="button" @click="step = 2" class="mb-5 text-sm font-bold text-[#0d5594]">← Ganti jenis laporan</button>
+                <div class="mb-5 flex flex-wrap items-center gap-4">
+                    <button type="button" @click="step = 2" class="text-sm font-bold text-[#0d5594]">← Ganti jenis laporan</button>
+                    <span class="text-slate-300">|</span>
+                    <button type="button" @click="step = 1" class="text-xs font-semibold text-slate-500 hover:text-[#0d5594]">Ganti jenis lembaga</button>
+                </div>
+
                 <div class="flex items-start gap-4">
                     <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-emerald-700">
                         <x-icon name="form" class="size-6" />
@@ -149,12 +156,30 @@
 
                         <label class="field">
                             <span>Kecamatan (Kota Makassar) *</span>
-                            <input name="district" x-model="district" :readonly="isLockedExisting" placeholder="Contoh: Panakkukang" required>
+                            <select name="district" x-model="district" @change="subDistrict = ''" :disabled="isLockedExisting"
+                                    class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744] disabled:bg-slate-100" required>
+                                <option value="">-- Pilih Kecamatan --</option>
+                                <template x-for="kec in Object.keys(wilayahData.makassar)" :key="kec">
+                                    <option :value="kec" x-text="kec"></option>
+                                </template>
+                            </select>
+                            <template x-if="isLockedExisting">
+                                <input type="hidden" name="district" :value="district">
+                            </template>
                         </label>
 
                         <label class="field">
                             <span>Kelurahan *</span>
-                            <input name="subDistrict" x-model="subDistrict" :readonly="isLockedExisting" placeholder="Contoh: Masale" required>
+                            <select name="subDistrict" x-model="subDistrict" :disabled="isLockedExisting || !district"
+                                    class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744] disabled:bg-slate-100" required>
+                                <option value="">-- Pilih Kelurahan --</option>
+                                <template x-for="kel in availableOrgSubDistricts" :key="kel">
+                                    <option :value="kel" x-text="kel"></option>
+                                </template>
+                            </select>
+                            <template x-if="isLockedExisting">
+                                <input type="hidden" name="subDistrict" :value="subDistrict">
+                            </template>
                         </label>
 
                         <label class="field">
@@ -444,16 +469,26 @@
 function sksuFormWizard() {
     const params = new URLSearchParams(window.location.search);
     const preset = params.get('type') || '';
-    const presetOrg = ['company', 'university', 'school', 'disability-organization'].includes(preset) ? preset : '';
-    const presetReport = ['vacancies', 'bkk', 'disability', 'foreign-workers', 'placement'].includes(preset) ? preset : '';
 
-    const initialOrg = presetOrg || (presetReport ? 'company' : '');
-    const initialReport = presetReport;
+    const presetMap = {
+        'company': { org: 'company', report: 'profile' },
+        'vacancies': { org: 'company', report: 'vacancies' },
+        'placement': { org: 'company', report: 'placement' },
+        'university': { org: 'university', report: 'bkk' },
+        'school': { org: 'school', report: 'bkk' },
+        'graduates': { org: 'university', report: 'bkk' },
+        'bkk': { org: 'university', report: 'bkk' },
+        'disability': { org: 'disability-organization', report: 'disability' },
+        'disability-organization': { org: 'disability-organization', report: 'disability' },
+        'foreign-workers': { org: 'company', report: 'foreign-workers' },
+    };
+
+    const mapped = presetMap[preset] || { org: '', report: '' };
 
     return {
-        organizationType: initialOrg,
-        reportType: initialReport,
-        step: initialOrg && initialReport ? 3 : initialOrg ? 2 : 1,
+        organizationType: mapped.org,
+        reportType: mapped.report,
+        step: mapped.org && mapped.report ? 3 : mapped.org ? 2 : 1,
         nib: '',
         nibStatus: 'idle',
         orgName: '',
@@ -463,7 +498,7 @@ function sksuFormWizard() {
         email: '',
         phone: '',
         address: '',
-        placementType: preset === 'disability' ? 'AKSUS' : 'AKL',
+        placementType: mapped.report === 'disability' ? 'AKSUS' : 'AKL',
         placementProvince: 'Sulawesi Selatan',
         placementRegency: 'Kota Makassar',
         placementDistrict: '',
@@ -526,6 +561,9 @@ function sksuFormWizard() {
                 this.placementSubDistrict = '';
             }
         },
+        get availableOrgSubDistricts() {
+            return this.wilayahData.makassar[this.district] || [];
+        },
         get availableRegencies() {
             return this.wilayahData.provinces[this.placementProvince] || [];
         },
@@ -553,8 +591,19 @@ function sksuFormWizard() {
                     this.nibStatus = 'found';
                     if (data.organizationName) this.orgName = data.organizationName;
                     if (data.sector) this.sector = data.sector;
-                    if (data.district) this.district = data.district;
-                    if (data.subDistrict) this.subDistrict = data.subDistrict;
+                    if (data.district) {
+                        const matchedKec = Object.keys(this.wilayahData.makassar).find(
+                            k => k.toLowerCase() === data.district.trim().toLowerCase()
+                        );
+                        this.district = matchedKec || data.district;
+                    }
+                    if (data.subDistrict) {
+                        const kelList = this.wilayahData.makassar[this.district] || [];
+                        const matchedKel = kelList.find(
+                            k => k.toLowerCase() === data.subDistrict.trim().toLowerCase()
+                        );
+                        this.subDistrict = matchedKel || data.subDistrict;
+                    }
                     if (data.email) this.email = data.email;
                     if (data.phone) this.phone = data.phone;
                     if (data.address) this.address = data.address;
