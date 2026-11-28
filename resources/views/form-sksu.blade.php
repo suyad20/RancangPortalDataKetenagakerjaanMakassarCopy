@@ -7,7 +7,7 @@
     <div class="mx-auto mb-9 max-w-[1040px]">
         <p class="eyebrow">Formulir terpadu SKSU</p>
         <h1 class="mt-2 text-3xl font-black tracking-tight text-[#0c2b52]">Pelaporan data ketenagakerjaan</h1>
-        <p className="mt-2 text-sm text-slate-500">Satu alur yang menyesuaikan kebutuhan perusahaan, sekolah, universitas, dan lembaga.</p>
+        <p class="mt-2 text-sm text-slate-500">Satu alur yang menyesuaikan kebutuhan perusahaan, sekolah, universitas, dan lembaga.</p>
     </div>
 
     @if (session('submitted_ok'))
@@ -75,7 +75,7 @@
                 <p class="form-copy">Pilih jenis pelaporan bulanan atau ajukan pembaruan profil.</p>
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">
                     <template x-for="option in currentOptions" :key="option.value">
-                        <button type="button" @click="reportType = option.value; step = 3" class="choice-card flex items-start gap-4 text-left">
+                        <button type="button" @click="reportType = option.value; if (option.value === 'disability') { placementType = 'AKSUS'; } else if (placementType === 'AKSUS') { placementType = 'AKL'; onPlacementTypeChange(); } step = 3" class="choice-card flex items-start gap-4 text-left">
                             <span class="mt-1 grid size-9 shrink-0 place-items-center rounded-full border-2 border-blue-100 text-[#0d5594]">
                                 <x-icon name="arrow" class="size-4" />
                             </span>
@@ -270,13 +270,14 @@
                     </div>
                 </fieldset>
 
-                <!-- Realisasi Penempatan -->
+                <!-- Realisasi Penempatan (Wilayah Berjenjang AKL/AKAD/AKAN/AKSUS) -->
                 <fieldset x-show="reportType === 'placement' || reportType === 'disability'" class="form-section">
                     <legend>Realisasi Penempatan Tenaga Kerja</legend>
                     <div class="form-grid">
                         <label class="field sm:col-span-2">
                             <span>Jalur / Kategori Penempatan *</span>
-                            <select name="placementType" :value="reportType === 'disability' ? 'AKSUS' : 'AKL'" class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                            <select name="placementType" x-model="placementType" @change="onPlacementTypeChange()"
+                                    class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
                                 <option value="AKL">AKL — Antar Kerja Lokal (Dalam Kota Makassar)</option>
                                 <option value="AKAD">AKAD — Antar Kerja Antar Daerah (Luar Makassar)</option>
                                 <option value="AKAN">AKAN — Antar Kerja Antar Negara (Pekerja Migran Indonesia / PMI)</option>
@@ -305,10 +306,89 @@
                                 <option value="S2">Pascasarjana (S2 / S3)</option>
                             </select>
                         </label>
-                        <label class="field">
-                            <span>Lokasi Penempatan (Kecamatan / Kota / Negara)</span>
-                            <input name="placementLocation" placeholder="Contoh: Kec. Tamalanrea, Makassar">
-                        </label>
+
+                        <!-- Jika Jalur AKAN (Luar Negeri / PMI) -->
+                        <template x-if="placementType === 'AKAN'">
+                            <label class="field sm:col-span-2">
+                                <span>Negara Tujuan Penempatan (PMI) *</span>
+                                <select name="placementCountry" x-model="placementCountry" :required="reportType === 'placement' && placementType === 'AKAN'"
+                                        class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                                    <option value="">-- Pilih Negara Penempatan --</option>
+                                    <template x-for="country in wilayahData.countries" :key="country">
+                                        <option :value="country" x-text="country"></option>
+                                    </template>
+                                </select>
+                            </label>
+                        </template>
+
+                        <!-- Jika Jalur AKL, AKAD, atau AKSUS (Dalam Negeri) -->
+                        <template x-if="placementType !== 'AKAN'">
+                            <div class="form-grid sm:col-span-2 !mt-0">
+                                <label class="field">
+                                    <span>Provinsi Penempatan *</span>
+                                    <select name="placementProvince" x-model="placementProvince"
+                                            @change="placementRegency = ''; placementDistrict = ''; placementSubDistrict = ''"
+                                            :disabled="placementType === 'AKL'"
+                                            class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744] disabled:bg-slate-100">
+                                        <option value="">-- Pilih Provinsi --</option>
+                                        <template x-for="prov in Object.keys(wilayahData.provinces)" :key="prov">
+                                            <option :value="prov" x-text="prov"></option>
+                                        </template>
+                                    </select>
+                                    <template x-if="placementType === 'AKL'">
+                                        <input type="hidden" name="placementProvince" value="Sulawesi Selatan">
+                                    </template>
+                                </label>
+
+                                <label class="field">
+                                    <span>Kabupaten / Kota Penempatan *</span>
+                                    <select name="placementRegency" x-model="placementRegency"
+                                            @change="placementDistrict = ''; placementSubDistrict = ''"
+                                            :disabled="placementType === 'AKL' || !placementProvince"
+                                            class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744] disabled:bg-slate-100">
+                                        <option value="">-- Pilih Kabupaten / Kota --</option>
+                                        <template x-for="reg in availableRegencies" :key="reg">
+                                            <option :value="reg" x-text="reg"></option>
+                                        </template>
+                                    </select>
+                                    <template x-if="placementType === 'AKL'">
+                                        <input type="hidden" name="placementRegency" value="Kota Makassar">
+                                    </template>
+                                </label>
+
+                                <label class="field">
+                                    <span>Kecamatan Penempatan *</span>
+                                    <template x-if="placementRegency === 'Kota Makassar'">
+                                        <select name="placementDistrict" x-model="placementDistrict" @change="placementSubDistrict = ''"
+                                                class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                                            <option value="">-- Pilih Kecamatan Makassar --</option>
+                                            <template x-for="kec in Object.keys(wilayahData.makassar)" :key="kec">
+                                                <option :value="kec" x-text="kec"></option>
+                                            </template>
+                                        </select>
+                                    </template>
+                                    <template x-if="placementRegency !== 'Kota Makassar'">
+                                        <input type="text" name="placementDistrict" x-model="placementDistrict" placeholder="Nama Kecamatan">
+                                    </template>
+                                </label>
+
+                                <label class="field">
+                                    <span>Kelurahan / Desa Penempatan</span>
+                                    <template x-if="placementRegency === 'Kota Makassar' && placementDistrict">
+                                        <select name="placementSubDistrict" x-model="placementSubDistrict"
+                                                class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                                            <option value="">-- Pilih Kelurahan --</option>
+                                            <template x-for="kel in availableSubDistricts" :key="kel">
+                                                <option :value="kel" x-text="kel"></option>
+                                            </template>
+                                        </select>
+                                    </template>
+                                    <template x-if="placementRegency !== 'Kota Makassar' || !placementDistrict">
+                                        <input type="text" name="placementSubDistrict" x-model="placementSubDistrict" placeholder="Nama Kelurahan / Desa">
+                                    </template>
+                                </label>
+                            </div>
+                        </template>
                     </div>
                 </fieldset>
 
@@ -383,6 +463,13 @@ function sksuFormWizard() {
         email: '',
         phone: '',
         address: '',
+        placementType: preset === 'disability' ? 'AKSUS' : 'AKL',
+        placementProvince: 'Sulawesi Selatan',
+        placementRegency: 'Kota Makassar',
+        placementDistrict: '',
+        placementSubDistrict: '',
+        placementCountry: '',
+        wilayahData: { makassar: {}, provinces: {}, countries: [] },
         vacancyItems: [
             { positionTitle: '', vacancyCount: 1, maleCount: 0, femaleCount: 0, educationLevel: 'SMA/SMK', disabilityInclusive: false }
         ],
@@ -417,6 +504,33 @@ function sksuFormWizard() {
                 { value: 'disability', title: 'Penempatan Disabilitas (AKSUS)', copy: 'Peserta, pendampingan, dan penempatan' },
                 { value: 'placement', title: 'Realisasi Penempatan', copy: 'Laporan penyaluran kerja disabilitas' },
             ],
+        },
+        async init() {
+            try {
+                const res = await fetch('/data/wilayah-sksu.json');
+                this.wilayahData = await res.json();
+            } catch (e) {
+                console.error('Gagal memuat data wilayah SKSU', e);
+            }
+        },
+        onPlacementTypeChange() {
+            if (this.placementType === 'AKL') {
+                this.placementProvince = 'Sulawesi Selatan';
+                this.placementRegency = 'Kota Makassar';
+                this.placementDistrict = '';
+                this.placementSubDistrict = '';
+            } else if (this.placementType === 'AKAD') {
+                this.placementProvince = '';
+                this.placementRegency = '';
+                this.placementDistrict = '';
+                this.placementSubDistrict = '';
+            }
+        },
+        get availableRegencies() {
+            return this.wilayahData.provinces[this.placementProvince] || [];
+        },
+        get availableSubDistricts() {
+            return this.wilayahData.makassar[this.placementDistrict] || [];
         },
         get currentOptions() {
             return this.reportOptions[this.organizationType] || [

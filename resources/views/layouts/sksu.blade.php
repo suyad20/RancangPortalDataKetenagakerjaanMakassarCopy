@@ -28,7 +28,14 @@
                     <a href="{{ route('sksu.monitoring') }}" class="nav-link {{ request()->routeIs('sksu.monitoring') ? 'bg-white/15 text-white' : '' }}">
                         <x-icon name="chart" class="size-4" /> <span>Monitoring</span>
                     </a>
+
                     @auth
+                        @if (auth()->user()->role === 'super_admin')
+                            <a href="{{ route('admin.profile-changes.index') }}" class="nav-link {{ request()->routeIs('admin.profile-changes.*') ? 'bg-white/15 text-white' : '' }}">
+                                <x-icon name="building" class="size-4" /> <span class="hidden md:inline">Perubahan Profil</span>
+                            </a>
+                        @endif
+
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" class="nav-link text-amber-200 hover:text-white">Keluar</button>

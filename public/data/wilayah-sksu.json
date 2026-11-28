@@ -1,0 +1,46 @@
+{
+  "makassar": {
+    "Tamalanrea": ["Tamalanrea", "Tamalanrea Indah", "Tamalanrea Jaya", "Kapasa", "Kapasa Raya", "Bira", "Parangloe", "Buntusu"],
+    "Biringkanaya": ["Sudiang", "Sudiang Raya", "Paccerakkang", "Daya", "Pai", "Bulurokeng", "Untia", "Laikang", "Katimbang", "Bakung", "Berua"],
+    "Panakkukang": ["Masale", "Pandang", "Tamamaung", "Karampuang", "Panaikang", "Tello Baru", "Paropo", "Sinrijala", "Karuwisi", "Karuwisi Utara", "Pampang"],
+    "Rappocini": ["Banta-Bantaeng", "Bonto Makkio", "Ballaparang", "Buakana", "Gunung Sari", "Karunrung", "Kassi-Kassi", "Mapala", "Minasa Upa", "Rappocini", "Tidung"],
+    "Manggala": ["Antang", "Bangkala", "Batua", "Biring Romang", "Bitowa", "Borong", "Manggala", "Tamangapa"],
+    "Tamalate": ["Balang Baru", "Barombong", "Bongaya", "Bonto Duri", "Jongaya", "Maccini Sombala", "Mangasa", "Mannuruki", "Pa'baeng-baeng", "Parang Tambung", "Tanjung Merdeka"],
+    "Makassar": ["Bara-Baraya", "Bara-Baraya Selatan", "Bara-Baraya Timur", "Bara-Baraya Utara", "Barana", "Lariang Bangi", "Maccini", "Maccini Gusung", "Maccini Parang", "Maradekaya", "Maradekaya Selatan", "Maradekaya Utara", "Maricaya", "Maricaya Baru"],
+    "Ujung Pandang": ["Baru", "Bulogading", "Lae-Lae", "Lajangiru", "Losari", "Maloku", "Mangkura", "Pisang Selatan", "Pisang Utara", "Sawerigading"],
+    "Mariso": ["Bontorannu", "Kampung Buyang", "Kunjung Mae", "Lette", "Mario", "Mariso", "Mattoangin", "Panambungan", "Tamarunang"],
+    "Mamajang": ["Baji Mappakasunggu", "Bonto Biraeng", "Bonto Lebang", "Karang Anyar", "Labuang Baji", "Mamajang Dalam", "Mamajang Luar", "Mandala", "Maricaya Selatan", "Pa'batang", "Parang", "Sambung Jawa", "Tamparang Keke"],
+    "Wajo": ["Butung", "Ende", "Malimongan", "Malimongan Tua", "Mampu", "Melayu", "Melayu Baru", "Pattunuang"],
+    "Tallo": ["Buloa", "Bunga Eja Beru", "Kalukuang", "Kaluku Bodoa", "La'latang", "Lakkang", "Lembo", "Pannampu", "Rappojawa", "Rappokalling", "Suangga", "Tallo", "Tammua", "Ujung Pandang Baru", "Wala-Walaya"],
+    "Ujung Tanah": ["Camba Berua", "Cambaya", "Gusung", "Pattingalloang", "Pattingalloang Baru", "Tabaringan", "Tamalabba", "Totaka", "Ujung Tanah"],
+    "Bontoala": ["Baraya", "Bontoala", "Bontoala Parang", "Bontoala Tua", "Bunga Ejaya", "Gaddong", "Layang", "Malimongan Baru", "Parang Layang", "Timungan Lompoa", "Tompo Balang", "Wajo Baru"],
+    "Kepulauan Sangkarrang": ["Barrang Caddi", "Barrang Lompo", "Kodingareng"]
+  },
+  "provinces": {
+    "Sulawesi Selatan": ["Kota Makassar", "Kab. Gowa", "Kab. Maros", "Kab. Takalar", "Kab. Pangkep", "Kota Parepare", "Kota Palopo", "Kab. Luwu Timur", "Kab. Bantaeng", "Kab. Bone"],
+    "Sulawesi Barat": ["Kab. Mamuju", "Kab. Majene", "Kab. Polewali Mandar", "Kab. Mamasa"],
+    "Sulawesi Tengah": ["Kota Palu", "Kab. Morowali", "Kab. Banggai", "Kab. Poso"],
+    "Sulawesi Tenggara": ["Kota Kendari", "Kota Baubau", "Kab. Konawe", "Kab. Kolaka"],
+    "Sulawesi Utara": ["Kota Manado", "Kota Bitung", "Kota Tomohon", "Kab. Minahasa"],
+    "Kalimantan Timur": ["Kota Balikpapan", "Kota Samarinda", "Kab. Kutai Kartanegara", "Ibu Kota Nusantara (IKN)"],
+    "Kalimantan Utara": ["Kota Tarakan", "Kab. Bulungan", "Kab. Nunukan"],
+    "DKI Jakarta": ["Jakarta Pusat", "Jakarta Selatan", "Jakarta Timur", "Jakarta Barat", "Jakarta Utara"],
+    "Jawa Barat": ["Kota Bandung", "Kota Bekasi", "Kab. Karawang", "Kab. Cikarang / Bekasi", "Kota Bogor"],
+    "Jawa Timur": ["Kota Surabaya", "Kab. Gresik", "Kab. Sidoarjo", "Kota Malang"],
+    "Papua & Maluku": ["Kota Jayapura", "Kab. Mimika", "Kota Ambon", "Kota Ternate"]
+  },
+  "countries": [
+    "Jepang",
+    "Korea Selatan",
+    "Malaysia",
+    "Taiwan",
+    "Singapura",
+    "Hong Kong",
+    "Arab Saudi",
+    "Uni Emirat Arab",
+    "Qatar",
+    "Jerman",
+    "Australia",
+    "Negara Lainnya"
+  ]
+}

@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SubmissionController extends Controller
 {
@@ -61,6 +62,11 @@ class SubmissionController extends Controller
             'femalePlaced' => ['nullable', 'integer', 'min:0'],
             'disabilityPlaced' => ['nullable', 'integer', 'min:0'],
             'placementEducation' => ['nullable', 'string', 'max:50'],
+            'placementProvince' => ['nullable', 'string', 'max:100'],
+            'placementRegency' => ['nullable', 'string', 'max:100'],
+            'placementDistrict' => ['nullable', 'string', 'max:100'],
+            'placementSubDistrict' => ['nullable', 'string', 'max:100'],
+            'placementCountry' => ['nullable', 'string', 'max:100'],
             'placementLocation' => ['nullable', 'string', 'max:255'],
             'studyProgram' => ['nullable', 'string', 'max:255'],
             'graduateCount' => ['nullable', 'integer', 'min:0'],
@@ -75,7 +81,22 @@ class SubmissionController extends Controller
         $femalePlaced = (int) ($validated['femalePlaced'] ?? 0);
         $reference = 'SKSU-' . date('Ym') . '-' . strtoupper(Str::random(5));
 
-        DB::transaction(function () use ($validated, $vacancyItems, $totalVacancies, $malePlaced, $femalePlaced, $reference, $request) {
+        $formattedLocation = match ($validated['placementType'] ?? null) {
+            'AKAN' => 'Luar Negeri — ' . ($validated['placementCountry'] ?? '-'),
+            'AKAD' => implode(', ', array_filter([
+                ! empty($validated['placementDistrict']) ? 'Kec. ' . $validated['placementDistrict'] : null,
+                $validated['placementRegency'] ?? null,
+                $validated['placementProvince'] ?? null,
+            ])),
+            default => implode(', ', array_filter([
+                ! empty($validated['placementSubDistrict']) ? 'Kel. ' . $validated['placementSubDistrict'] : null,
+                ! empty($validated['placementDistrict']) ? 'Kec. ' . $validated['placementDistrict'] : null,
+                $validated['placementRegency'] ?? 'Kota Makassar',
+                $validated['placementProvince'] ?? 'Sulawesi Selatan',
+            ])),
+        };
+
+        DB::transaction(function () use ($validated, $vacancyItems, $totalVacancies, $malePlaced, $femalePlaced, $reference, $formattedLocation, $request) {
             $submission = Submission::create([
                 'reference_code' => $reference,
                 'official_id' => $validated['officialId'],
@@ -101,7 +122,12 @@ class SubmissionController extends Controller
                 'placement_count' => $malePlaced + $femalePlaced,
                 'disability_placed' => (int) ($validated['disabilityPlaced'] ?? 0),
                 'placement_education' => $validated['placementEducation'] ?? null,
-                'placement_location' => $validated['placementLocation'] ?? null,
+                'placement_province' => $validated['placementProvince'] ?? null,
+                'placement_regency' => $validated['placementRegency'] ?? null,
+                'placement_district' => $validated['placementDistrict'] ?? null,
+                'placement_sub_district' => $validated['placementSubDistrict'] ?? null,
+                'placement_country' => $validated['placementCountry'] ?? null,
+                'placement_location' => $formattedLocation ?: ($validated['placementLocation'] ?? null),
                 'study_program' => $validated['studyProgram'] ?? null,
                 'graduate_count' => (int) ($validated['graduateCount'] ?? 0),
                 'job_ready_count' => (int) ($validated['jobReadyCount'] ?? 0),
@@ -135,46 +161,129 @@ class SubmissionController extends Controller
     }
 
     public function monitoring(Request $request): View
-{
-    $allReports = Submission::latest()->limit(500)->get();
+    {
+        $allReports = Submission::with('vacancies')->latest()->limit(500)->get();
 
-    $query = Submission::query()->latest();
+        $query = Submission::with('vacancies')->latest();
 
-    if ($request->filled('q')) {
-        $search = trim($request->input('q'));
-        $query->where(function ($q) use ($search) {
-            $q->where('official_id', 'like', "%{$search}%")
-              ->orWhere('organization_name', 'like', "%{$search}%")
-              ->orWhere('district', 'like', "%{$search}%");
-        });
+        if ($request->filled('q')) {
+            $search = trim($request->input('q'));
+            $query->where(function ($q) use ($search) {
+                $q->where('official_id', 'like', "%{$search}%")
+                  ->orWhere('organization_name', 'like', "%{$search}%")
+                  ->orWhere('district', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status') && in_array($request->input('status'), ['submitted', 'verified', 'revision'])) {
+            $query->where('status', $request->input('status'));
+        }
+
+        $reports = $query->limit(500)->get();
+
+        return view('monitoring', compact('allReports', 'reports'));
     }
 
-    if ($request->filled('status') && in_array($request->input('status'), ['submitted', 'verified', 'revision'])) {
-        $query->where('status', $request->input('status'));
+    public function exportCsv(Request $request): StreamedResponse
+    {
+        $query = Submission::with('vacancies')->latest();
+
+        if ($request->filled('q')) {
+            $search = trim($request->input('q'));
+            $query->where(function ($q) use ($search) {
+                $q->where('official_id', 'like', "%{$search}%")
+                  ->orWhere('organization_name', 'like', "%{$search}%")
+                  ->orWhere('district', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status') && in_array($request->input('status'), ['submitted', 'verified', 'revision'])) {
+            $query->where('status', $request->input('status'));
+        }
+
+        $rows = $query->get();
+        $filename = 'rekap-sksu-disnaker-makassar-' . date('Ymd-His') . '.csv';
+
+        return response()->streamDownload(function () use ($rows) {
+            $handle = fopen('php://output', 'w');
+            // UTF-8 BOM agar karakter dan kolom langsung rapi di Microsoft Excel
+            fwrite($handle, "\xEF\xBB\xBF");
+
+            fputcsv($handle, [
+                'Kode Referensi',
+                'NIB',
+                'Nama Lembaga / Perusahaan',
+                'Kategori Lembaga',
+                'Sektor Usaha',
+                'Kecamatan',
+                'Kelurahan',
+                'Jenis Laporan',
+                'Periode',
+                'TK Lokal',
+                'TKA',
+                'TK Disabilitas',
+                'Total Lowongan',
+                'Rincian Posisi Lowongan',
+                'Jalur Penempatan',
+                'Penempatan Laki-laki',
+                'Penempatan Perempuan',
+                'Total Penempatan',
+                'Lokasi Penempatan',
+                'Status',
+                'Catatan',
+            ]);
+
+            foreach ($rows as $r) {
+                $vacancySummary = $r->vacancies->map(fn ($v) => "{$v->position_title} ({$v->vacancy_count} org, {$v->education_level})")->implode('; ');
+
+                fputcsv($handle, [
+                    $r->reference_code,
+                    $r->official_id,
+                    $r->organization_name,
+                    $r->organization_type,
+                    $r->sector,
+                    $r->district,
+                    $r->sub_district,
+                    $r->report_type,
+                    "{$r->period_month}/{$r->period_year}",
+                    $r->local_workers,
+                    $r->foreign_workers,
+                    $r->disabled_workers,
+                    $r->vacancy_count,
+                    $vacancySummary ?: '-',
+                    $r->placement_type ?? '-',
+                    $r->male_placed,
+                    $r->female_placed,
+                    $r->placement_count,
+                    $r->placement_location ?? '-',
+                    $r->status,
+                    $r->notes ?? '-',
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
     }
-
-    $reports = $query->limit(500)->get();
-
-    return view('monitoring', compact('allReports', 'reports'));
-}
 
     public function updateStatus(Request $request, Submission $submission): RedirectResponse
-{
-    $validated = $request->validate([
-        'status' => ['required', 'in:verified,revision,submitted'],
-        'notes' => ['nullable', 'string', 'max:1000'],
-    ]);
+    {
+        $validated = $request->validate([
+            'status' => ['required', 'in:verified,revision,submitted'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
 
-    $submission->update([
-        'status' => $validated['status'],
-        'notes' => $validated['status'] === 'revision' && ! empty($validated['notes'])
-            ? $validated['notes']
-            : $submission->notes,
-    ]);
+        $submission->update([
+            'status' => $validated['status'],
+            'notes' => $validated['status'] === 'revision' && ! empty($validated['notes'])
+                ? $validated['notes']
+                : $submission->notes,
+        ]);
 
-    $label = $validated['status'] === 'verified' ? 'diverifikasi' : 'ditandai perlu revisi';
+        $label = $validated['status'] === 'verified' ? 'diverifikasi' : 'ditandai perlu revisi';
 
-    return redirect()->route('sksu.monitoring')
-        ->with('status_updated', "Laporan {$submission->organization_name} ({$submission->reference_code}) berhasil {$label}.");
-}
+        return redirect()->route('sksu.monitoring')
+            ->with('status_updated', "Laporan {$submission->organization_name} ({$submission->reference_code}) berhasil {$label}.");
+    }
 }

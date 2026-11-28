@@ -30,6 +30,20 @@
         ['label' => 'Disabilitas', 'value' => $totalDisability, 'color' => '#7c4bd4'],
     ];
 
+    $sectorStats = $allReports
+        ->groupBy(fn ($item) => trim($item->sector ?: 'Sektor Lainnya'))
+        ->map(function ($items, $sectorName) {
+            return [
+                'sector' => $sectorName,
+                'placement' => $items->sum('placement_count'),
+                'vacancies' => $items->sum('vacancy_count'),
+                'workers' => $items->sum('local_workers'),
+            ];
+        })
+        ->sortByDesc(fn ($s) => $s['placement'] > 0 ? $s['placement'] : $s['workers'])
+        ->take(6)
+        ->values();
+
     $currentYear = (int) date('Y');
     $yearly = collect(range($currentYear - 5, $currentYear))->map(fn ($year) => [
         'year' => $year,
@@ -37,8 +51,7 @@
     ])->values();
 @endphp
 
-<!-- 1. DITAMBAH x-data UNTUK MODAL REVISI -->
-<main x-data="{ revisionModal: false, selectedId: null, selectedName: '', revisionNote: '' }" class="min-h-[calc(100vh-76px)] bg-[#f4f7fb]">
+<main x-data="{ revisionModal: false, selectedId: null, selectedName: '', revisionNote: '', detailModal: false, detailItem: {} }" class="min-h-[calc(100vh-76px)] bg-[#f4f7fb]">
     <div class="mx-auto max-w-[1240px] px-5 py-10">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -47,6 +60,9 @@
                 <p class="mt-2 text-sm text-slate-500">Rekapitulasi data Bidang Penta Disnaker Kota Makassar.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3 print:hidden">
+                <a href="{{ route('sksu.export-csv', request()->query()) }}" class="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-bold text-emerald-800 shadow-sm hover:bg-emerald-100">
+                    Export CSV
+                </a>
                 <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-[#0c2b52] shadow-sm hover:bg-slate-50">
                     Cetak Laporan
                 </button>
@@ -56,7 +72,6 @@
             </div>
         </div>
 
-        <!-- 2. DITAMBAH NOTIFIKASI SUKSES VERIFIKASI / REVISI -->
         @if (session('status_updated'))
             <div class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm font-bold text-emerald-800 print:hidden">
                 {{ session('status_updated') }}
@@ -80,7 +95,7 @@
             @endforeach
         </section>
 
-        <!-- 4 Kartu Grafik -->
+        <!-- Kartu Grafik (Grid 2 Kolom) -->
         <section class="mt-6 grid gap-6 lg:grid-cols-2">
             <!-- Grafik Batang 1 -->
             <div class="chart-card">
@@ -191,14 +206,75 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Grafik Serapan per Sektor Usaha (Full Width) -->
+            <div class="chart-card lg:col-span-2">
+                <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                    <div>
+                        <p class="chart-kicker">Sebaran lapangan usaha</p>
+                        <h2 class="chart-title">Serapan tenaga kerja per sektor usaha</h2>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-400">6 Sektor teratas berdasarkan realisasi penempatan & TK lokal</span>
+                </div>
+
+                @php
+                    $maxSector = max($sectorStats->max('placement'), 1);
+                @endphp
+
+                <div class="mt-6 space-y-4">
+                    @forelse ($sectorStats as $sec)
+                        @php
+                            $pct = min(100, max(($sec['placement'] / $maxSector) * 100, $sec['placement'] > 0 ? 6 : 2));
+                        @endphp
+                        <div>
+                            <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <span class="font-bold text-[#0c2b52]">{{ $sec['sector'] }}</span>
+                                <span class="text-slate-500">
+                                    Penempatan: <strong class="text-emerald-700">{{ number_format($sec['placement'], 0, ',', '.') }}</strong>
+                                    · Lowongan: <strong class="text-amber-600">{{ number_format($sec['vacancies'], 0, ',', '.') }}</strong>
+                                    · TK Lokal: <strong class="text-[#0d5594]">{{ number_format($sec['workers'], 0, ',', '.') }}</strong>
+                                </span>
+                            </div>
+                            <div class="h-3 w-full overflow-hidden rounded-full bg-slate-100">
+                                <div class="h-full rounded-full bg-gradient-to-r from-[#0d5594] to-[#16a06d]" style="width: {{ $pct }}%;"></div>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="py-4 text-center text-xs text-slate-400">Belum ada data sektor usaha yang tercatat.</p>
+                    @endforelse
+                </div>
+            </div>
         </section>
 
-        <!-- 3. TABEL REKAPITULASI + TOMBOL VERIFIKASI & REVISI -->
+        <!-- Tabel Rekapitulasi + Filter + Detail Posisi + Aksi Verifikasi -->
         <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div class="border-b border-slate-100 px-6 py-4">
-                <p class="chart-kicker">Rekapitulasi data</p>
-                <h2 class="chart-title">Daftar laporan bulanan masuk</h2>
+            <div class="flex flex-col justify-between gap-4 border-b border-slate-100 px-6 py-4 lg:flex-row lg:items-center">
+                <div>
+                    <p class="chart-kicker">Rekapitulasi data</p>
+                    <h2 class="chart-title">Daftar laporan bulanan masuk</h2>
+                </div>
+
+                <!-- Bilah Pencarian & Filter Status -->
+                <form method="GET" action="{{ route('sksu.monitoring') }}" class="flex flex-wrap items-center gap-2 print:hidden">
+                    <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari NIB, perusahaan, kecamatan..."
+                           class="w-56 rounded-xl border border-slate-200 px-3.5 py-2 text-xs text-slate-700 focus:border-[#0d5594] focus:outline-none">
+                    <select name="status" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-700 focus:border-[#0d5594] focus:outline-none">
+                        <option value="">Semua Status</option>
+                        <option value="submitted" {{ request('status') === 'submitted' ? 'selected' : '' }}>Menunggu</option>
+                        <option value="verified" {{ request('status') === 'verified' ? 'selected' : '' }}>Terverifikasi</option>
+                        <option value="revision" {{ request('status') === 'revision' ? 'selected' : '' }}>Perlu Revisi</option>
+                    </select>
+                    <button type="submit" class="rounded-xl bg-[#0d5594] px-4 py-2 text-xs font-bold text-white hover:bg-[#082c5c]">
+                        Filter
+                    </button>
+                    @if (request()->filled('q') || request()->filled('status'))
+                        <a href="{{ route('sksu.monitoring') }}" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50">
+                            Reset
+                        </a>
+                    @endif
+                </form>
             </div>
+
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -210,7 +286,7 @@
                             <th class="px-5 py-3.5">Lowongan</th>
                             <th class="px-5 py-3.5">Penempatan</th>
                             <th class="px-5 py-3.5">Status</th>
-                            <th class="px-5 py-3.5 text-right print:hidden">Aksi Verifikasi</th>
+                            <th class="px-5 py-3.5 text-right print:hidden">Aksi & Detail</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -231,13 +307,19 @@
                                 <td class="px-5 py-3.5 font-mono font-bold text-slate-600">{{ $r->official_id ?? '-' }}</td>
                                 <td class="px-5 py-3.5">
                                     <span class="block font-bold text-[#0c2b52]">{{ $r->organization_name ?? '-' }}</span>
+                                    <span class="block text-[11px] text-slate-400">{{ $r->sector ?? '-' }} · Kec. {{ $r->district ?? '-' }}</span>
                                     @if ($r->notes)
-                                        <span class="mt-0.5 block text-[11px] text-slate-400">Catatan: {{ \Illuminate\Support\Str::limit($r->notes, 60) }}</span>
+                                        <span class="mt-0.5 block text-[11px] text-amber-700">Catatan: {{ \Illuminate\Support\Str::limit($r->notes, 60) }}</span>
                                     @endif
                                 </td>
                                 <td class="px-5 py-3.5 text-slate-600">{{ $r->report_type ?? '-' }}</td>
                                 <td class="px-5 py-3.5 text-slate-600">{{ ($r->period_month ?? '-') . '/' . ($r->period_year ?? '-') }}</td>
-                                <td class="px-5 py-3.5 font-bold text-slate-700">{{ (int) ($r->vacancy_count ?? 0) }}</td>
+                                <td class="px-5 py-3.5 font-bold text-slate-700">
+                                    {{ (int) ($r->vacancy_count ?? 0) }}
+                                    @if ($r->vacancies->count() > 0)
+                                        <span class="block text-[10px] font-normal text-slate-400">{{ $r->vacancies->count() }} posisi</span>
+                                    @endif
+                                </td>
                                 <td class="px-5 py-3.5 font-bold text-emerald-700">{{ (int) ($r->placement_count ?? 0) }}</td>
                                 <td class="px-5 py-3.5">
                                     <span class="inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold {{ $badgeStyle }}">
@@ -246,6 +328,12 @@
                                 </td>
                                 <td class="px-5 py-3.5 text-right print:hidden">
                                     <div class="inline-flex items-center justify-end gap-1.5">
+                                        <button type="button"
+                                                @click="detailModal = true; detailItem = @js($r)"
+                                                class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-[#0c2b52] transition hover:bg-slate-50">
+                                            Detail
+                                        </button>
+
                                         @if ($r->status !== 'verified')
                                             <form method="POST" action="{{ route('sksu.update-status', $r->id) }}">
                                                 @csrf
@@ -274,6 +362,110 @@
                 </table>
             </div>
         </section>
+    </div>
+
+    <!-- Modal Detail Laporan & Rincian Posisi (vacancy_items) -->
+    <div x-show="detailModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 print:hidden">
+        <div @click.outside="detailModal = false" class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                    <p class="eyebrow">Rincian Laporan Masuk</p>
+                    <h3 class="mt-1 text-xl font-black text-[#0c2b52]" x-text="detailItem.organization_name"></h3>
+                    <p class="mt-0.5 text-xs text-slate-500">
+                        Ref: <span class="font-mono font-bold text-slate-700" x-text="detailItem.reference_code"></span>
+                        · NIB: <span class="font-mono font-bold text-slate-700" x-text="detailItem.official_id"></span>
+                    </p>
+                </div>
+                <button type="button" @click="detailModal = false" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-500 hover:bg-slate-50">
+                    Tutup ✕
+                </button>
+            </div>
+
+            <div class="mt-4 grid gap-3 text-xs sm:grid-cols-2">
+                <div class="rounded-xl bg-slate-50 p-3.5">
+                    <span class="block text-[11px] font-bold uppercase text-slate-400">Sektor & Alamat</span>
+                    <strong class="mt-1 block text-slate-800" x-text="detailItem.sector"></strong>
+                    <span class="mt-0.5 block text-slate-600" x-text="`${detailItem.address || '-'} (Kec. ${detailItem.district || '-'}, Kel. ${detailItem.sub_district || '-'})`"></span>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-3.5">
+                    <span class="block text-[11px] font-bold uppercase text-slate-400">Kontak & Periode</span>
+                    <strong class="mt-1 block text-slate-800" x-text="`${detailItem.email || '-'} · ${detailItem.phone || '-'}`"></strong>
+                    <span class="mt-0.5 block text-slate-600" x-text="`Periode Laporan: ${detailItem.period_month}/${detailItem.period_year}`"></span>
+                </div>
+            </div>
+
+            <!-- Rincian Realisasi Penempatan (jika ada) -->
+            <template x-if="detailItem.report_type === 'placement' || detailItem.placement_count > 0">
+                <div class="mt-4 rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 text-xs">
+                    <span class="block text-[11px] font-black uppercase tracking-wider text-emerald-800">Detail Realisasi Penempatan</span>
+                    <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                        <div>Jalur: <strong x-text="detailItem.placement_type || '-'"></strong></div>
+                        <div>Pendidikan: <strong x-text="detailItem.placement_education || '-'"></strong></div>
+                        <div>Diterima: <strong x-text="`${detailItem.male_placed || 0} L · ${detailItem.female_placed || 0} P · ${detailItem.disability_placed || 0} Disabilitas`"></strong></div>
+                        <div>Lokasi: <strong x-text="detailItem.placement_location || '-'"></strong></div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Tabel Multi-Posisi Lowongan (vacancy_items) -->
+            <div class="mt-5">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-[#0c2b52]">Rincian Posisi Lowongan Dilaporkan</h4>
+                    <span class="text-xs font-bold text-[#0d5594]" x-text="`Total: ${detailItem.vacancy_count || 0} lowongan`"></span>
+                </div>
+
+                <template x-if="detailItem.vacancies && detailItem.vacancies.length > 0">
+                    <div class="mt-2.5 overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500">
+                                <tr>
+                                    <th class="px-3.5 py-2.5">Nama Jabatan</th>
+                                    <th class="px-3.5 py-2.5">Jumlah</th>
+                                    <th class="px-3.5 py-2.5">Kuota L / P</th>
+                                    <th class="px-3.5 py-2.5">Pendidikan</th>
+                                    <th class="px-3.5 py-2.5">Inklusi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <template x-for="v in detailItem.vacancies" :key="v.id">
+                                    <tr>
+                                        <td class="px-3.5 py-2.5 font-bold text-[#0c2b52]" x-text="v.position_title"></td>
+                                        <td class="px-3.5 py-2.5 font-extrabold text-slate-700" x-text="v.vacancy_count"></td>
+                                        <td class="px-3.5 py-2.5 text-slate-600" x-text="`${v.male_count} L / ${v.female_count} P`"></td>
+                                        <td class="px-3.5 py-2.5 text-slate-600" x-text="v.education_level"></td>
+                                        <td class="px-3.5 py-2.5">
+                                            <span class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                                                  :class="v.disability_inclusive ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'"
+                                                  x-text="v.disability_inclusive ? 'Ya (Inklusi)' : 'Umum'"></span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+                <template x-if="!detailItem.vacancies || detailItem.vacancies.length === 0">
+                    <p class="mt-2 rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">
+                        Tidak ada rincian posisi lowongan pada jenis laporan ini.
+                    </p>
+                </template>
+            </div>
+
+            <template x-if="detailItem.vacancy_requirements">
+                <div class="mt-4 rounded-xl bg-slate-50 p-3.5 text-xs">
+                    <span class="block text-[11px] font-bold uppercase text-slate-400">Persyaratan Ringkas</span>
+                    <p class="mt-1 text-slate-700" x-text="detailItem.vacancy_requirements"></p>
+                </div>
+            </template>
+
+            <template x-if="detailItem.notes">
+                <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs">
+                    <span class="block text-[11px] font-bold uppercase text-amber-800">Catatan Laporan / Verifikator</span>
+                    <p class="mt-1 text-amber-900" x-text="detailItem.notes"></p>
+                </div>
+            </template>
+        </div>
     </div>
 
     <!-- Modal Input Catatan Revisi -->
