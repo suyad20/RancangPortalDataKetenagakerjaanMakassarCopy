@@ -4,27 +4,27 @@
 
 @section('content')
 @php
-    $verified = $reports->where('status', 'verified')->count();
-    $totalVacancies = $reports->sum('vacancy_count');
-    $totalPlacement = $reports->sum('placement_count');
-    $totalDisability = $reports->sum('disabled_workers') + $reports->sum('disability_placed');
+    $verified = $allReports->where('status', 'verified')->count();
+    $totalVacancies = $allReports->sum('vacancy_count');
+    $totalPlacement = $allReports->sum('placement_count');
+    $totalDisability = $allReports->sum('disabled_workers') + $allReports->sum('disability_placed');
 
     $categories = [
-        ['label' => 'Perusahaan', 'value' => $reports->where('organization_type', 'company')->count(), 'color' => '#0d5594'],
-        ['label' => 'Pendidikan', 'value' => $reports->whereIn('organization_type', ['university', 'school'])->count(), 'color' => '#f5a20a'],
-        ['label' => 'UMKM / Kop', 'value' => $reports->where('organization_type', 'umkm')->count(), 'color' => '#16a06d'],
-        ['label' => 'OpDis / Lain', 'value' => $reports->whereNotIn('organization_type', ['company', 'university', 'school', 'umkm'])->count(), 'color' => '#7c4bd4'],
+        ['label' => 'Perusahaan', 'value' => $allReports->where('organization_type', 'company')->count(), 'color' => '#0d5594'],
+        ['label' => 'Pendidikan', 'value' => $allReports->whereIn('organization_type', ['university', 'school'])->count(), 'color' => '#f5a20a'],
+        ['label' => 'UMKM / Kop', 'value' => $allReports->where('organization_type', 'umkm')->count(), 'color' => '#16a06d'],
+        ['label' => 'OpDis / Lain', 'value' => $allReports->whereNotIn('organization_type', ['company', 'university', 'school', 'umkm'])->count(), 'color' => '#7c4bd4'],
     ];
 
     $placementPaths = [
-        ['label' => 'AKL (Lokal)', 'value' => $reports->where('placement_type', 'AKL')->sum('placement_count'), 'color' => '#0d5594'],
-        ['label' => 'AKAD (Daerah)', 'value' => $reports->where('placement_type', 'AKAD')->sum('placement_count'), 'color' => '#0284c7'],
-        ['label' => 'AKAN (PMI)', 'value' => $reports->where('placement_type', 'AKAN')->sum('placement_count'), 'color' => '#f5a20a'],
-        ['label' => 'AKSUS (Disabilitas)', 'value' => $reports->where('placement_type', 'AKSUS')->sum('placement_count'), 'color' => '#16a06d'],
+        ['label' => 'AKL (Lokal)', 'value' => $allReports->where('placement_type', 'AKL')->sum('placement_count'), 'color' => '#0d5594'],
+        ['label' => 'AKAD (Daerah)', 'value' => $allReports->where('placement_type', 'AKAD')->sum('placement_count'), 'color' => '#0284c7'],
+        ['label' => 'AKAN (PMI)', 'value' => $allReports->where('placement_type', 'AKAN')->sum('placement_count'), 'color' => '#f5a20a'],
+        ['label' => 'AKSUS (Disabilitas)', 'value' => $allReports->where('placement_type', 'AKSUS')->sum('placement_count'), 'color' => '#16a06d'],
     ];
 
     $barCompare = [
-        ['label' => 'Pekerja lokal', 'value' => $reports->sum('local_workers'), 'color' => '#0d5594'],
+        ['label' => 'Pekerja lokal', 'value' => $allReports->sum('local_workers'), 'color' => '#0d5594'],
         ['label' => 'Lowongan dibuka', 'value' => $totalVacancies, 'color' => '#f5a20a'],
         ['label' => 'Penempatan', 'value' => $totalPlacement, 'color' => '#16a06d'],
         ['label' => 'Disabilitas', 'value' => $totalDisability, 'color' => '#7c4bd4'],
@@ -33,7 +33,7 @@
     $currentYear = (int) date('Y');
     $yearly = collect(range($currentYear - 5, $currentYear))->map(fn ($year) => [
         'year' => $year,
-        'value' => $reports->where('period_year', $year)->sum('placement_count'),
+        'value' => $allReports->where('period_year', $year)->sum('placement_count'),
     ])->values();
 @endphp
 

@@ -134,11 +134,29 @@ class SubmissionController extends Controller
         ]);
     }
 
-    public function monitoring(): View
-    {
-        $reports = Submission::latest()->limit(500)->get();
-        return view('monitoring', compact('reports'));
+    public function monitoring(Request $request): View
+{
+    $allReports = Submission::latest()->limit(500)->get();
+
+    $query = Submission::query()->latest();
+
+    if ($request->filled('q')) {
+        $search = trim($request->input('q'));
+        $query->where(function ($q) use ($search) {
+            $q->where('official_id', 'like', "%{$search}%")
+              ->orWhere('organization_name', 'like', "%{$search}%")
+              ->orWhere('district', 'like', "%{$search}%");
+        });
     }
+
+    if ($request->filled('status') && in_array($request->input('status'), ['submitted', 'verified', 'revision'])) {
+        $query->where('status', $request->input('status'));
+    }
+
+    $reports = $query->limit(500)->get();
+
+    return view('monitoring', compact('allReports', 'reports'));
+}
 
     public function updateStatus(Request $request, Submission $submission): RedirectResponse
 {
