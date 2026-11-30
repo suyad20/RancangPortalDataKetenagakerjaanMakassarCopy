@@ -97,6 +97,13 @@
                 <input type="hidden" name="reportType" :value="reportType">
                 <input type="hidden" name="vacancyItemsJson" :value="JSON.stringify(vacancyItems)">
 
+                <!-- Datalist Saran 215 Jabatan Baku Disnaker 2026 -->
+                <datalist id="jabatanBakuList">
+                    <template x-for="pos in sektorJabatanData.positions" :key="pos">
+                        <option :value="pos"></option>
+                    </template>
+                </datalist>
+
                 <div class="mb-5 flex flex-wrap items-center gap-4">
                     <button type="button" @click="step = 2" class="text-sm font-bold text-[#0d5594]">← Ganti jenis laporan</button>
                     <span class="text-slate-300">|</span>
@@ -151,7 +158,19 @@
 
                         <label class="field">
                             <span>Sektor / Bidang Usaha *</span>
-                            <input name="sector" x-model="sector" :readonly="isLockedExisting" placeholder="Contoh: Perdagangan, Manufaktur, Jasa" required>
+                            <select name="sector" x-model="sector" :disabled="isLockedExisting"
+                                    class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744] disabled:bg-slate-100" required>
+                                <option value="">-- Pilih Sektor / Bidang Usaha --</option>
+                                <template x-if="sector && !sektorJabatanData.sectors.includes(sector)">
+                                    <option :value="sector" x-text="sector"></option>
+                                </template>
+                                <template x-for="sec in sektorJabatanData.sectors" :key="sec">
+                                    <option :value="sec" x-text="sec"></option>
+                                </template>
+                            </select>
+                            <template x-if="isLockedExisting">
+                                <input type="hidden" name="sector" :value="sector">
+                            </template>
                         </label>
 
                         <label class="field">
@@ -232,7 +251,7 @@
                     </div>
                 </fieldset>
 
-                <!-- Info Lowongan Kerja (Multi-Posisi) -->
+                <!-- Info Lowongan Kerja (Multi-Posisi + Datalist Jabatan Baku) -->
                 <fieldset x-show="reportType === 'vacancies'" class="form-section">
                     <div class="mb-4 flex items-center justify-between">
                         <legend class="!mb-0">Daftar Posisi Lowongan Dibuka</legend>
@@ -253,7 +272,7 @@
                                 <div class="form-grid">
                                     <label class="field">
                                         <span>Nama Jabatan / Posisi *</span>
-                                        <input x-model="row.positionTitle" placeholder="Contoh: Satpam, Staf Admin, OB" :required="reportType === 'vacancies'">
+                                        <input list="jabatanBakuList" x-model="row.positionTitle" placeholder="Ketik atau pilih jabatan (misal: Staf Administrasi, Barista)" :required="reportType === 'vacancies'">
                                     </label>
                                     <label class="field">
                                         <span>Jumlah Lowongan Dibuka *</span>
@@ -295,7 +314,7 @@
                     </div>
                 </fieldset>
 
-                <!-- Realisasi Penempatan (Wilayah Berjenjang AKL/AKAD/AKAN/AKSUS) -->
+                <!-- Realisasi Penempatan (Wilayah Berjenjang + Detail Khusus AKAN/PMI) -->
                 <fieldset x-show="reportType === 'placement' || reportType === 'disability'" class="form-section">
                     <legend>Realisasi Penempatan Tenaga Kerja</legend>
                     <div class="form-grid">
@@ -309,6 +328,34 @@
                                 <option value="AKSUS">AKSUS — Penempatan Khusus / Penyandang Disabilitas</option>
                             </select>
                         </label>
+
+                        <label class="field">
+                            <span>Sumber / Saluran Penempatan (IPK) *</span>
+                            <select name="placementChannel" x-model="placementChannel"
+                                    :required="['placement', 'disability'].includes(reportType)"
+                                    class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                                <option value="Visit Perusahaan">Visit Perusahaan / Rekrutmen Mandiri</option>
+                                <option value="Job Fair">Job Fair Disnaker Makassar</option>
+                                <option value="Walk-in Interview">Walk-in Interview</option>
+                                <option value="BKK">Bursa Kerja Khusus (BKK Sekolah/Kampus)</option>
+                                <option value="CPMI / P3MI">CPMI / P3MI (Penempatan Luar Negeri)</option>
+                                <option value="SiapKerja">Portal SIAPkerja Kemnaker</option>
+                                <option value="Koperasi / UMKM">Koperasi & UMKM</option>
+                            </select>
+                        </label>
+
+                        <label class="field">
+                            <span>Status Hubungan Kerja *</span>
+                            <select name="employmentStatus" x-model="employmentStatus"
+                                    :required="['placement', 'disability'].includes(reportType)"
+                                    class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                                <option value="Kontrak / PKWT">Kontrak (PKWT)</option>
+                                <option value="Probation / Percobaan">Masa Percobaan (Probation)</option>
+                                <option value="Tetap / PKWTT">Karyawan Tetap (PKWTT)</option>
+                                <option value="Magang / Harian Lepas">Pemagangan / Harian Lepas</option>
+                            </select>
+                        </label>
+
                         <label class="field">
                             <span>Jumlah Diterima Laki-laki</span>
                             <input name="malePlaced" type="number" min="0" value="0">
@@ -334,16 +381,54 @@
 
                         <!-- Jika Jalur AKAN (Luar Negeri / PMI) -->
                         <template x-if="placementType === 'AKAN'">
-                            <label class="field sm:col-span-2">
-                                <span>Negara Tujuan Penempatan (PMI) *</span>
-                                <select name="placementCountry" x-model="placementCountry" :required="reportType === 'placement' && placementType === 'AKAN'"
-                                        class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
-                                    <option value="">-- Pilih Negara Penempatan --</option>
-                                    <template x-for="country in wilayahData.countries" :key="country">
-                                        <option :value="country" x-text="country"></option>
-                                    </template>
-                                </select>
-                            </label>
+                            <div class="sm:col-span-2 rounded-2xl border border-sky-200 bg-sky-50/70 p-4">
+                                <p class="mb-3 text-xs font-black uppercase tracking-wider text-[#0d5594]">
+                                    Rincian Penempatan Pekerja Migran Indonesia (PMI)
+                                </p>
+                                <div class="form-grid !mt-0">
+                                    <label class="field">
+                                        <span>Negara Tujuan Penempatan (PMI) *</span>
+                                        <select name="placementCountry" x-model="placementCountry" :required="['placement', 'disability'].includes(reportType) && placementType === 'AKAN'"
+                                                class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                                            <option value="">-- Pilih Negara Penempatan --</option>
+                                            <template x-for="country in wilayahData.countries" :key="country">
+                                                <option :value="country" x-text="country"></option>
+                                            </template>
+                                        </select>
+                                    </label>
+
+                                    <label class="field">
+                                        <span>Program Penempatan PMI *</span>
+                                        <select name="pmiProgram" x-model="pmiProgram" :required="['placement', 'disability'].includes(reportType) && placementType === 'AKAN'"
+                                                class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                                            <option value="G to G Jepang">G to G Jepang (JICWELS / Perawat & Care Worker)</option>
+                                            <option value="BA Jerman">G to G Jerman (BA Jerman / Triple Win)</option>
+                                            <option value="CBT Umum">G to G Korea Selatan (CBT Umum / HRDK)</option>
+                                            <option value="SSW">SSW (Specified Skilled Worker — Jepang)</option>
+                                            <option value="P to P">P to P (Private to Private / Melalui P3MI)</option>
+                                            <option value="Reguler">Reguler / Mandiri</option>
+                                            <option value="Awak Kapal Niaga Migran">Perseorangan / Awak Kapal Niaga Migran (Pelaut)</option>
+                                        </select>
+                                    </label>
+
+                                    <label class="field">
+                                        <span>Kategori Sektor Pekerjaan PMI *</span>
+                                        <select name="pmiSectorCategory" x-model="pmiSectorCategory" :required="['placement', 'disability'].includes(reportType) && placementType === 'AKAN'"
+                                                class="w-full rounded-[.8rem] border border-[#dbe3ec] bg-white px-4 py-[.85rem] text-sm text-[#0f2744]">
+                                            <option value="Formal (Pemberi Kerja Berbadan Hukum)">Formal (Pemberi Kerja Berbadan Hukum)</option>
+                                            <option value="Informal (Perseorangan / Rumah Tangga)">Informal (Perseorangan / Rumah Tangga)</option>
+                                            <option value="Awak Kapal Niaga Migran">Awak Kapal Niaga Migran</option>
+                                        </select>
+                                    </label>
+
+                                    <label class="field">
+                                        <span>Nama P3MI / Agensi Penempatan *</span>
+                                        <input name="p3miName" x-model="p3miName"
+                                               placeholder="Contoh: PT Bahrindo Mahdi / Direktorat Penempatan Pemerintah / Perseorangan"
+                                               :required="['placement', 'disability'].includes(reportType) && placementType === 'AKAN'">
+                                    </label>
+                                </div>
+                            </div>
                         </template>
 
                         <!-- Jika Jalur AKL, AKAD, atau AKSUS (Dalam Negeri) -->
@@ -417,13 +502,13 @@
                     </div>
                 </fieldset>
 
-                <!-- Data Lulusan & BKK -->
+                <!-- Data Lulusan & Pemantauan BKK (Universitas / SMK) -->
                 <fieldset x-show="reportType === 'bkk'" class="form-section">
-                    <legend>Data Lulusan & Bursa Kerja Khusus (BKK)</legend>
+                    <legend>Data Lulusan & Pemantauan Bursa Kerja Khusus (BKK)</legend>
                     <div class="form-grid">
                         <label class="field">
-                            <span>Program Studi / Jurusan *</span>
-                            <input name="studyProgram" :required="reportType === 'bkk'">
+                            <span>Program Studi / Kompetensi Keahlian *</span>
+                            <input name="studyProgram" placeholder="Contoh: Teknik Informatika / Teknik Komputer & Jaringan" :required="reportType === 'bkk'">
                         </label>
                         <label class="field">
                             <span>Jumlah Fresh Graduate</span>
@@ -437,9 +522,44 @@
                             <span>Lulusan Sudah Bekerja</span>
                             <input name="employedGraduateCount" type="number" min="0" value="0">
                         </label>
-                        <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-bold text-[#173352] sm:col-span-2">
-                            <input type="checkbox" name="bkkPartner" value="1" class="size-5 accent-[#0d5594]"> Terdaftar sebagai mitra BKK
+
+                        <label class="field">
+                            <span>Nomor Izin LPTKS / Tanda Daftar BKK</span>
+                            <input name="bkkRegistrationNumber" x-model="bkkRegistrationNumber" placeholder="Contoh: 560/124/DISNAKER-BKK/2026">
                         </label>
+                        <label class="field">
+                            <span>Masa Berlaku Tanda Daftar BKK</span>
+                            <input type="date" name="bkkValidUntil" x-model="bkkValidUntil">
+                        </label>
+
+                        <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-bold text-[#173352] sm:col-span-2">
+                            <input type="checkbox" name="bkkPartner" value="1" class="size-5 accent-[#0d5594]"> Terdaftar resmi sebagai mitra BKK Disnaker Kota Makassar
+                        </label>
+
+                        <!-- Checklist Instrumen Pemantauan BKK 2026 -->
+                        <div class="sm:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                            <span class="block text-xs font-black uppercase tracking-wider text-[#0c2b52]">
+                                Kelengkapan Instrumen Pemantauan BKK (Centang yang Sudah Ada)
+                            </span>
+                            <p class="mt-1 text-xs text-slate-500">Sesuai lembar Pemantauan LPTKS/BKK Bidang Penta Disnaker Kota Makassar.</p>
+                            <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+                                @foreach ([
+                                    'Legalitas & SK Pendirian BKK',
+                                    'Struktur Organisasi & Kelengkapan Personil',
+                                    'Sekretariat / Kantor & Sarana Prasarana',
+                                    'SOP Bursa Kerja & Layanan Informasi Pasar Kerja',
+                                    'Kemitraan Perusahaan / Link & Match IDUKA',
+                                    'Program Kerja BKK & Penyuluhan Jabatan',
+                                    'Database & Tracer Alumni (Penelusuran Lulusan)',
+                                    'Pelaporan & Evaluasi Kegiatan ke Disnaker',
+                                ] as $instrument)
+                                    <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 hover:border-[#0d5594]">
+                                        <input type="checkbox" name="bkkChecklist[]" value="{{ $instrument }}" class="size-4 accent-[#0d5594]">
+                                        <span>{{ $instrument }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
                     </div>
                 </fieldset>
 
@@ -499,12 +619,20 @@ function sksuFormWizard() {
         phone: '',
         address: '',
         placementType: mapped.report === 'disability' ? 'AKSUS' : 'AKL',
+        placementChannel: 'Visit Perusahaan',
+        employmentStatus: 'Kontrak / PKWT',
         placementProvince: 'Sulawesi Selatan',
         placementRegency: 'Kota Makassar',
         placementDistrict: '',
         placementSubDistrict: '',
         placementCountry: '',
+        pmiProgram: 'P to P',
+        p3miName: '',
+        pmiSectorCategory: 'Formal (Pemberi Kerja Berbadan Hukum)',
+        bkkRegistrationNumber: '',
+        bkkValidUntil: '',
         wilayahData: { makassar: {}, provinces: {}, countries: [] },
+        sektorJabatanData: { sectors: [], positions: [] },
         vacancyItems: [
             { positionTitle: '', vacancyCount: 1, maleCount: 0, femaleCount: 0, educationLevel: 'SMA/SMK', disabilityInclusive: false }
         ],
@@ -542,13 +670,23 @@ function sksuFormWizard() {
         },
         async init() {
             try {
-                const res = await fetch('/data/wilayah-sksu.json');
-                this.wilayahData = await res.json();
+                const [resWilayah, resSektor] = await Promise.all([
+                    fetch('/data/wilayah-sksu.json'),
+                    fetch('/data/sektor-jabatan-sksu.json')
+                ]);
+                this.wilayahData = await resWilayah.json();
+                this.sektorJabatanData = await resSektor.json();
             } catch (e) {
-                console.error('Gagal memuat data wilayah SKSU', e);
+                console.error('Gagal memuat data referensi SKSU', e);
             }
         },
         onPlacementTypeChange() {
+            if (this.placementType === 'AKAN') {
+                this.placementChannel = 'CPMI / P3MI';
+            } else if (this.placementChannel === 'CPMI / P3MI') {
+                this.placementChannel = 'Visit Perusahaan';
+            }
+
             if (this.placementType === 'AKL') {
                 this.placementProvince = 'Sulawesi Selatan';
                 this.placementRegency = 'Kota Makassar';
@@ -590,7 +728,12 @@ function sksuFormWizard() {
                 if (data.found) {
                     this.nibStatus = 'found';
                     if (data.organizationName) this.orgName = data.organizationName;
-                    if (data.sector) this.sector = data.sector;
+                    if (data.sector) {
+                        const matchedSec = this.sektorJabatanData.sectors.find(
+                            s => s.toLowerCase() === data.sector.trim().toLowerCase()
+                        );
+                        this.sector = matchedSec || data.sector;
+                    }
                     if (data.district) {
                         const matchedKec = Object.keys(this.wilayahData.makassar).find(
                             k => k.toLowerCase() === data.district.trim().toLowerCase()
@@ -607,6 +750,8 @@ function sksuFormWizard() {
                     if (data.email) this.email = data.email;
                     if (data.phone) this.phone = data.phone;
                     if (data.address) this.address = data.address;
+                    if (data.bkkRegistrationNumber) this.bkkRegistrationNumber = data.bkkRegistrationNumber;
+                    if (data.bkkValidUntil) this.bkkValidUntil = data.bkkValidUntil;
                 } else {
                     this.nibStatus = 'new';
                 }

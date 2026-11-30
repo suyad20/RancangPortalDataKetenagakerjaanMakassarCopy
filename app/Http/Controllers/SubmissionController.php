@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -35,6 +36,8 @@ class SubmissionController extends Controller
             'email' => $existing->email,
             'phone' => $existing->phone,
             'address' => $existing->address,
+            'bkkRegistrationNumber' => $existing->bkk_registration_number,
+            'bkkValidUntil' => $existing->bkk_valid_until,
         ]);
     }
 
@@ -58,6 +61,8 @@ class SubmissionController extends Controller
             'disabledWorkers' => ['nullable', 'integer', 'min:0'],
             'vacancyRequirements' => ['nullable', 'string'],
             'placementType' => ['nullable', 'string', 'max:20'],
+            'placementChannel' => ['nullable', 'string', 'max:50'],
+            'employmentStatus' => ['nullable', 'string', 'max:60'],
             'malePlaced' => ['nullable', 'integer', 'min:0'],
             'femalePlaced' => ['nullable', 'integer', 'min:0'],
             'disabilityPlaced' => ['nullable', 'integer', 'min:0'],
@@ -67,11 +72,18 @@ class SubmissionController extends Controller
             'placementDistrict' => ['nullable', 'string', 'max:100'],
             'placementSubDistrict' => ['nullable', 'string', 'max:100'],
             'placementCountry' => ['nullable', 'string', 'max:100'],
+            'pmiProgram' => ['nullable', 'string', 'max:80'],
+            'p3miName' => ['nullable', 'string', 'max:255'],
+            'pmiSectorCategory' => ['nullable', 'string', 'max:80'],
             'placementLocation' => ['nullable', 'string', 'max:255'],
             'studyProgram' => ['nullable', 'string', 'max:255'],
             'graduateCount' => ['nullable', 'integer', 'min:0'],
             'jobReadyCount' => ['nullable', 'integer', 'min:0'],
             'employedGraduateCount' => ['nullable', 'integer', 'min:0'],
+            'bkkRegistrationNumber' => ['nullable', 'string', 'max:100'],
+            'bkkValidUntil' => ['nullable', 'date'],
+            'bkkChecklist' => ['nullable', 'array'],
+            'bkkChecklist.*' => ['string', 'max:100'],
             'notes' => ['nullable', 'string'],
         ]);
 
@@ -96,7 +108,11 @@ class SubmissionController extends Controller
             ])),
         };
 
-        DB::transaction(function () use ($validated, $vacancyItems, $totalVacancies, $malePlaced, $femalePlaced, $reference, $formattedLocation, $request) {
+        $isPlacementReport = in_array($validated['reportType'], ['placement', 'disability']);
+        $isAkan = $isPlacementReport && (($validated['placementType'] ?? null) === 'AKAN');
+        $isBkkReport = $validated['reportType'] === 'bkk';
+
+        DB::transaction(function () use ($validated, $vacancyItems, $totalVacancies, $malePlaced, $femalePlaced, $reference, $formattedLocation, $isPlacementReport, $isAkan, $isBkkReport, $request) {
             $submission = Submission::create([
                 'reference_code' => $reference,
                 'official_id' => $validated['officialId'],
@@ -116,23 +132,31 @@ class SubmissionController extends Controller
                 'disabled_workers' => (int) ($validated['disabledWorkers'] ?? 0),
                 'vacancy_count' => $validated['reportType'] === 'vacancies' ? $totalVacancies : 0,
                 'vacancy_requirements' => $validated['vacancyRequirements'] ?? null,
-                'placement_type' => $validated['placementType'] ?? null,
+                'placement_type' => $isPlacementReport ? ($validated['placementType'] ?? null) : null,
+                'placement_channel' => $isPlacementReport ? ($validated['placementChannel'] ?? null) : null,
+                'employment_status' => $isPlacementReport ? ($validated['employmentStatus'] ?? null) : null,
                 'male_placed' => $malePlaced,
                 'female_placed' => $femalePlaced,
                 'placement_count' => $malePlaced + $femalePlaced,
                 'disability_placed' => (int) ($validated['disabilityPlaced'] ?? 0),
-                'placement_education' => $validated['placementEducation'] ?? null,
-                'placement_province' => $validated['placementProvince'] ?? null,
-                'placement_regency' => $validated['placementRegency'] ?? null,
-                'placement_district' => $validated['placementDistrict'] ?? null,
-                'placement_sub_district' => $validated['placementSubDistrict'] ?? null,
-                'placement_country' => $validated['placementCountry'] ?? null,
-                'placement_location' => $formattedLocation ?: ($validated['placementLocation'] ?? null),
-                'study_program' => $validated['studyProgram'] ?? null,
-                'graduate_count' => (int) ($validated['graduateCount'] ?? 0),
-                'job_ready_count' => (int) ($validated['jobReadyCount'] ?? 0),
-                'employed_graduate_count' => (int) ($validated['employedGraduateCount'] ?? 0),
-                'bkk_partner' => $request->boolean('bkkPartner'),
+                'placement_education' => $isPlacementReport ? ($validated['placementEducation'] ?? null) : null,
+                'placement_province' => $isPlacementReport && ! $isAkan ? ($validated['placementProvince'] ?? null) : null,
+                'placement_regency' => $isPlacementReport && ! $isAkan ? ($validated['placementRegency'] ?? null) : null,
+                'placement_district' => $isPlacementReport && ! $isAkan ? ($validated['placementDistrict'] ?? null) : null,
+                'placement_sub_district' => $isPlacementReport && ! $isAkan ? ($validated['placementSubDistrict'] ?? null) : null,
+                'placement_country' => $isAkan ? ($validated['placementCountry'] ?? null) : null,
+                'pmi_program' => $isAkan ? ($validated['pmiProgram'] ?? null) : null,
+                'p3mi_name' => $isAkan ? ($validated['p3miName'] ?? null) : null,
+                'pmi_sector_category' => $isAkan ? ($validated['pmiSectorCategory'] ?? null) : null,
+                'placement_location' => $isPlacementReport ? ($formattedLocation ?: ($validated['placementLocation'] ?? null)) : null,
+                'study_program' => $isBkkReport ? ($validated['studyProgram'] ?? null) : null,
+                'graduate_count' => $isBkkReport ? (int) ($validated['graduateCount'] ?? 0) : 0,
+                'job_ready_count' => $isBkkReport ? (int) ($validated['jobReadyCount'] ?? 0) : 0,
+                'employed_graduate_count' => $isBkkReport ? (int) ($validated['employedGraduateCount'] ?? 0) : 0,
+                'bkk_partner' => $isBkkReport ? $request->boolean('bkkPartner') : false,
+                'bkk_registration_number' => $isBkkReport ? ($validated['bkkRegistrationNumber'] ?? null) : null,
+                'bkk_valid_until' => $isBkkReport ? ($validated['bkkValidUntil'] ?? null) : null,
+                'bkk_monitoring_checklist' => $isBkkReport ? ($validated['bkkChecklist'] ?? []) : null,
                 'notes' => $validated['notes'] ?? null,
                 'status' => 'submitted',
             ]);
@@ -181,7 +205,13 @@ class SubmissionController extends Controller
 
         $reports = $query->limit(500)->get();
 
-        return view('monitoring', compact('allReports', 'reports'));
+        $sektorJabatan = null;
+        $jsonPath = database_path('seeders/data/sektor_jabatan_2026.json');
+        if (File::exists($jsonPath)) {
+            $sektorJabatan = json_decode(File::get($jsonPath), true);
+        }
+
+        return view('monitoring', compact('allReports', 'reports', 'sektorJabatan'));
     }
 
     public function exportCsv(Request $request): StreamedResponse
@@ -206,7 +236,6 @@ class SubmissionController extends Controller
 
         return response()->streamDownload(function () use ($rows) {
             $handle = fopen('php://output', 'w');
-            // UTF-8 BOM agar karakter dan kolom langsung rapi di Microsoft Excel
             fwrite($handle, "\xEF\xBB\xBF");
 
             fputcsv($handle, [
@@ -225,16 +254,27 @@ class SubmissionController extends Controller
                 'Total Lowongan',
                 'Rincian Posisi Lowongan',
                 'Jalur Penempatan',
+                'Saluran Sumber Penempatan',
+                'Status Hubungan Kerja',
                 'Penempatan Laki-laki',
                 'Penempatan Perempuan',
                 'Total Penempatan',
                 'Lokasi Penempatan',
+                'Program PMI',
+                'Nama P3MI',
+                'Kategori Sektor PMI',
+                'No Tanda Daftar BKK',
+                'Masa Berlaku BKK',
+                'Kelengkapan Instrumen BKK',
                 'Status',
                 'Catatan',
             ]);
 
             foreach ($rows as $r) {
                 $vacancySummary = $r->vacancies->map(fn ($v) => "{$v->position_title} ({$v->vacancy_count} org, {$v->education_level})")->implode('; ');
+                $bkkChecklistSummary = is_array($r->bkk_monitoring_checklist) && count($r->bkk_monitoring_checklist) > 0
+                    ? implode(', ', $r->bkk_monitoring_checklist)
+                    : '-';
 
                 fputcsv($handle, [
                     $r->reference_code,
@@ -252,10 +292,18 @@ class SubmissionController extends Controller
                     $r->vacancy_count,
                     $vacancySummary ?: '-',
                     $r->placement_type ?? '-',
+                    $r->placement_channel ?? '-',
+                    $r->employment_status ?? '-',
                     $r->male_placed,
                     $r->female_placed,
                     $r->placement_count,
                     $r->placement_location ?? '-',
+                    $r->pmi_program ?? '-',
+                    $r->p3mi_name ?? '-',
+                    $r->pmi_sector_category ?? '-',
+                    $r->bkk_registration_number ?? '-',
+                    $r->bkk_valid_until ?? '-',
+                    $bkkChecklistSummary,
                     $r->status,
                     $r->notes ?? '-',
                 ]);

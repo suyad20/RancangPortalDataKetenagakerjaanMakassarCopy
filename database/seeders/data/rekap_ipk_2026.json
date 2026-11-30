@@ -1,0 +1,555 @@
+{
+  "year": 2026,
+  "period_label": "Januari – September 2026",
+  "source": "REKAPITULASI INFORMASI PASAR KERJA (IPK) 2026 — Disnaker Kota Makassar",
+  "summary": {
+    "sisa_pencaker_2025": {
+      "male": 1292,
+      "female": 846,
+      "total": 2138
+    },
+    "pencaker_baru": {
+      "male": 2012,
+      "female": 2157,
+      "total": 4169
+    },
+    "lowongan_kerja": {
+      "male": 1908,
+      "female": 1282,
+      "total": 2864
+    },
+    "penempatan": {
+      "male": 593,
+      "female": 911,
+      "total": 1451
+    },
+    "penghapusan": {
+      "male": 0,
+      "female": 0,
+      "total": 0
+    },
+    "belum_ditempatkan": {
+      "male": 1419,
+      "female": 1246,
+      "total": 2665
+    }
+  },
+  "monthly": [
+    {
+      "month": "01",
+      "short_label": "Jan",
+      "label": "Januari",
+      "has_data": true,
+      "pencaker": {
+        "male": 101,
+        "female": 109,
+        "total": 210,
+        "channels": {
+          "siapkerja": 210,
+          "job_portal": 0
+        }
+      },
+      "lowongan": {
+        "male": 160,
+        "female": 52,
+        "total": 161,
+        "channels": {
+          "kunjungan": 111,
+          "siapkerja": 0,
+          "sosmed_portal": 210
+        }
+      },
+      "penempatan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "02",
+      "short_label": "Feb",
+      "label": "Februari",
+      "has_data": true,
+      "pencaker": {
+        "male": 120,
+        "female": 121,
+        "total": 241,
+        "channels": {
+          "siapkerja": 237,
+          "job_portal": 4
+        }
+      },
+      "lowongan": {
+        "male": 152,
+        "female": 31,
+        "total": 148,
+        "channels": {
+          "kunjungan": 63,
+          "siapkerja": 0,
+          "sosmed_portal": 237
+        }
+      },
+      "penempatan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "03",
+      "short_label": "Mar",
+      "label": "Maret",
+      "has_data": true,
+      "pencaker": {
+        "male": 138,
+        "female": 144,
+        "total": 282,
+        "channels": {
+          "siapkerja": 280,
+          "job_portal": 2
+        }
+      },
+      "lowongan": {
+        "male": 196,
+        "female": 53,
+        "total": 196,
+        "channels": {
+          "kunjungan": 112,
+          "siapkerja": 0,
+          "sosmed_portal": 280
+        }
+      },
+      "penempatan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "04",
+      "short_label": "Apr",
+      "label": "April",
+      "has_data": true,
+      "pencaker": {
+        "male": 101,
+        "female": 126,
+        "total": 227,
+        "channels": {
+          "siapkerja": 224,
+          "job_portal": 3
+        }
+      },
+      "lowongan": {
+        "male": 161,
+        "female": 62,
+        "total": 186,
+        "channels": {
+          "kunjungan": 123,
+          "siapkerja": 0,
+          "sosmed_portal": 224
+        }
+      },
+      "penempatan": {
+        "male": 92,
+        "female": 221,
+        "total": 313,
+        "channels": {
+          "visit": 300,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 13,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "05",
+      "short_label": "May",
+      "label": "Mei",
+      "has_data": true,
+      "pencaker": {
+        "male": 162,
+        "female": 176,
+        "total": 338,
+        "channels": {
+          "siapkerja": 334,
+          "job_portal": 4
+        }
+      },
+      "lowongan": {
+        "male": 217,
+        "female": 58,
+        "total": 232,
+        "channels": {
+          "kunjungan": 115,
+          "siapkerja": 0,
+          "sosmed_portal": 334
+        }
+      },
+      "penempatan": {
+        "male": 113,
+        "female": 87,
+        "total": 145,
+        "channels": {
+          "visit": 145,
+          "cpmi": 45,
+          "job_fair": 0,
+          "walk_interview": 10,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "06",
+      "short_label": "Jun",
+      "label": "Juni",
+      "has_data": true,
+      "pencaker": {
+        "male": 221,
+        "female": 218,
+        "total": 439,
+        "channels": {
+          "siapkerja": 430,
+          "job_portal": 9
+        }
+      },
+      "lowongan": {
+        "male": 218,
+        "female": 101,
+        "total": 212,
+        "channels": {
+          "kunjungan": 0,
+          "siapkerja": 0,
+          "sosmed_portal": 430
+        }
+      },
+      "penempatan": {
+        "male": 182,
+        "female": 203,
+        "total": 385,
+        "channels": {
+          "visit": 385,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "07",
+      "short_label": "Jul",
+      "label": "Juli",
+      "has_data": true,
+      "pencaker": {
+        "male": 668,
+        "female": 855,
+        "total": 1523,
+        "channels": {
+          "siapkerja": 1553,
+          "job_portal": 0
+        }
+      },
+      "lowongan": {
+        "male": 53,
+        "female": 20,
+        "total": 73,
+        "channels": {
+          "kunjungan": 0,
+          "siapkerja": 0,
+          "sosmed_portal": 0
+        }
+      },
+      "penempatan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "08",
+      "short_label": "Aug",
+      "label": "Agustus",
+      "has_data": true,
+      "pencaker": {
+        "male": 269,
+        "female": 140,
+        "total": 409,
+        "channels": {
+          "siapkerja": 409,
+          "job_portal": 0
+        }
+      },
+      "lowongan": {
+        "male": 751,
+        "female": 905,
+        "total": 1656,
+        "channels": {
+          "kunjungan": 0,
+          "siapkerja": 0,
+          "sosmed_portal": 0
+        }
+      },
+      "penempatan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "09",
+      "short_label": "Sep",
+      "label": "September",
+      "has_data": true,
+      "pencaker": {
+        "male": 232,
+        "female": 268,
+        "total": 500,
+        "channels": {
+          "siapkerja": 0,
+          "job_portal": 0
+        }
+      },
+      "lowongan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "kunjungan": 0,
+          "siapkerja": 0,
+          "sosmed_portal": 0
+        }
+      },
+      "penempatan": {
+        "male": 206,
+        "female": 400,
+        "total": 608,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "10",
+      "short_label": "Oct",
+      "label": "Oktober",
+      "has_data": false,
+      "pencaker": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "siapkerja": 0,
+          "job_portal": 0
+        }
+      },
+      "lowongan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "kunjungan": 0,
+          "siapkerja": 0,
+          "sosmed_portal": 0
+        }
+      },
+      "penempatan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "11",
+      "short_label": "Nov",
+      "label": "November",
+      "has_data": false,
+      "pencaker": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "siapkerja": 0,
+          "job_portal": 0
+        }
+      },
+      "lowongan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "kunjungan": 0,
+          "siapkerja": 0,
+          "sosmed_portal": 0
+        }
+      },
+      "penempatan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    },
+    {
+      "month": "12",
+      "short_label": "Dec",
+      "label": "Desember",
+      "has_data": false,
+      "pencaker": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "siapkerja": 0,
+          "job_portal": 0
+        }
+      },
+      "lowongan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "kunjungan": 0,
+          "siapkerja": 0,
+          "sosmed_portal": 0
+        }
+      },
+      "penempatan": {
+        "male": 0,
+        "female": 0,
+        "total": 0,
+        "channels": {
+          "visit": 0,
+          "cpmi": 0,
+          "job_fair": 0,
+          "walk_interview": 0,
+          "bkk": 0,
+          "koperasi_umkm": 0
+        }
+      },
+      "penghapusan": {
+        "male": 0,
+        "female": 0,
+        "total": 0
+      }
+    }
+  ]
+}

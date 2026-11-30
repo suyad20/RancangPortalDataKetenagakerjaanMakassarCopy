@@ -18,6 +18,7 @@
                         <span class="block text-[11px] font-semibold text-blue-200">Disnaker Kota Makassar · Bidang Penta</span>
                     </div>
                 </a>
+
                 <nav class="flex items-center gap-1.5 sm:gap-2">
                     <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'bg-white/15 text-white' : '' }}">
                         <x-icon name="home" class="size-4" /> <span class="hidden sm:inline">Beranda</span>
@@ -25,16 +26,41 @@
                     <a href="{{ route('sksu.form') }}" class="nav-link {{ request()->routeIs('sksu.form') ? 'bg-white/15 text-white' : '' }}">
                         <x-icon name="form" class="size-4" /> <span>Formulir</span>
                     </a>
-                    <a href="{{ route('sksu.monitoring') }}" class="nav-link {{ request()->routeIs('sksu.monitoring') ? 'bg-white/15 text-white' : '' }}">
-                        <x-icon name="chart" class="size-4" /> <span>Monitoring</span>
-                    </a>
 
                     @auth
-                        @if (auth()->user()->role === 'super_admin')
+                        @php
+                            $role = auth()->user()->role ?? 'user';
+                            [$roleLabel, $roleBadgeClass] = match ($role) {
+                                'super_admin' => ['Super Admin', 'bg-amber-400 text-[#082c5c]'],
+                                'admin_penta' => ['Admin Penta', 'bg-emerald-400 text-[#082c5c]'],
+                                'company'     => ['Perusahaan', 'bg-sky-300 text-[#082c5c]'],
+                                default       => ['Pengguna', 'bg-white/20 text-white'],
+                            };
+                        @endphp
+
+                        @if (in_array($role, ['super_admin', 'admin_penta']))
+                            <a href="{{ route('sksu.monitoring') }}" class="nav-link {{ request()->routeIs('sksu.monitoring') ? 'bg-white/15 text-white' : '' }}">
+                                <x-icon name="chart" class="size-4" /> <span>Monitoring</span>
+                            </a>
+                        @endif
+
+                        @if ($role === 'super_admin')
                             <a href="{{ route('admin.profile-changes.index') }}" class="nav-link {{ request()->routeIs('admin.profile-changes.*') ? 'bg-white/15 text-white' : '' }}">
                                 <x-icon name="building" class="size-4" /> <span class="hidden md:inline">Perubahan Profil</span>
                             </a>
                         @endif
+
+                        <!-- Indikator Identitas Akun & Role Aktif -->
+                        <div class="ml-1 hidden items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-left lg:flex">
+                            <div class="leading-tight">
+                                <span class="block max-w-[140px] truncate text-xs font-extrabold text-white">
+                                    {{ auth()->user()->name }}
+                                </span>
+                                <span class="mt-0.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider {{ $roleBadgeClass }}">
+                                    {{ $roleLabel }}
+                                </span>
+                            </div>
+                        </div>
 
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
@@ -42,7 +68,7 @@
                         </form>
                     @else
                         <a href="{{ route('login') }}" class="nav-link border border-white/15 bg-white/10 text-white">
-                            <x-icon name="lock" class="size-4" /> <span class="hidden sm:inline">Admin</span>
+                            <x-icon name="lock" class="size-4" /> <span>Masuk</span>
                         </a>
                     @endauth
                 </nav>

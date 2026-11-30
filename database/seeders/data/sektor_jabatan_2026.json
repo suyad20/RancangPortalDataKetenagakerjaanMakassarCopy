@@ -1,0 +1,2300 @@
+{
+  "year": 2026,
+  "period_label": "Januari – September 2026",
+  "source": "Data TK berdasarkan Sektor dan Jabatan Jan-Sept 2026 — Disnaker Kota Makassar",
+  "summary": {
+    "total_sectors": 58,
+    "total_companies": 1158,
+    "sector_vacancies_sum": 8209,
+    "sector_applications_sum": 106115,
+    "sector_applications_sheet_total": 109121,
+    "total_positions": 216,
+    "position_vacancies_sum": 6153,
+    "position_applications_sum": 79105,
+    "position_placed_sum": 236
+  },
+  "highlights": {
+    "top_sectors_by_vacancies": [
+      {
+        "sector": "Banking & Financial Services",
+        "companies": 105,
+        "vacancies": 1717,
+        "applications": 16798,
+        "competition_ratio": 9.8
+      },
+      {
+        "sector": "Retail & Wholesale Trading",
+        "companies": 74,
+        "vacancies": 1449,
+        "applications": 6231,
+        "competition_ratio": 4.3
+      },
+      {
+        "sector": "FMCG",
+        "companies": 8,
+        "vacancies": 696,
+        "applications": 3551,
+        "competition_ratio": 5.1
+      },
+      {
+        "sector": "Business Process Outsourcing (BPO)",
+        "companies": 54,
+        "vacancies": 479,
+        "applications": 5731,
+        "competition_ratio": 12.0
+      },
+      {
+        "sector": "IT & Telecommunication",
+        "companies": 38,
+        "vacancies": 453,
+        "applications": 4086,
+        "competition_ratio": 9.0
+      },
+      {
+        "sector": "Food & Beverage",
+        "companies": 69,
+        "vacancies": 352,
+        "applications": 4092,
+        "competition_ratio": 11.6
+      },
+      {
+        "sector": "Transportation & Logistic",
+        "companies": 42,
+        "vacancies": 349,
+        "applications": 3715,
+        "competition_ratio": 10.6
+      },
+      {
+        "sector": "Consultancy (Business & Management)",
+        "companies": 17,
+        "vacancies": 337,
+        "applications": 1479,
+        "competition_ratio": 4.4
+      },
+      {
+        "sector": "Automotive & Component",
+        "companies": 49,
+        "vacancies": 280,
+        "applications": 5206,
+        "competition_ratio": 18.6
+      },
+      {
+        "sector": "Trading",
+        "companies": 25,
+        "vacancies": 263,
+        "applications": 222,
+        "competition_ratio": 0.8
+      }
+    ],
+    "top_sectors_by_applications": [
+      {
+        "sector": "Banking & Financial Services",
+        "companies": 105,
+        "vacancies": 1717,
+        "applications": 16798,
+        "competition_ratio": 9.8
+      },
+      {
+        "sector": "Manufaktur",
+        "companies": 37,
+        "vacancies": 81,
+        "applications": 12332,
+        "competition_ratio": 152.2
+      },
+      {
+        "sector": "Retail & Wholesale Trading",
+        "companies": 74,
+        "vacancies": 1449,
+        "applications": 6231,
+        "competition_ratio": 4.3
+      },
+      {
+        "sector": "Business Process Outsourcing (BPO)",
+        "companies": 54,
+        "vacancies": 479,
+        "applications": 5731,
+        "competition_ratio": 12.0
+      },
+      {
+        "sector": "Automotive & Component",
+        "companies": 49,
+        "vacancies": 280,
+        "applications": 5206,
+        "competition_ratio": 18.6
+      },
+      {
+        "sector": "Other Manufacturers",
+        "companies": 17,
+        "vacancies": 18,
+        "applications": 4166,
+        "competition_ratio": 231.4
+      },
+      {
+        "sector": "Food & Beverage",
+        "companies": 69,
+        "vacancies": 352,
+        "applications": 4092,
+        "competition_ratio": 11.6
+      },
+      {
+        "sector": "IT & Telecommunication",
+        "companies": 38,
+        "vacancies": 453,
+        "applications": 4086,
+        "competition_ratio": 9.0
+      },
+      {
+        "sector": "Hospitality, Travel & Tourism",
+        "companies": 60,
+        "vacancies": 211,
+        "applications": 4077,
+        "competition_ratio": 19.3
+      },
+      {
+        "sector": "Mining, Oil & Gas",
+        "companies": 12,
+        "vacancies": 11,
+        "applications": 3765,
+        "competition_ratio": 342.3
+      }
+    ],
+    "top_positions_by_vacancies": [
+      {
+        "position": "Sales Merchandiser",
+        "vacancies": 542,
+        "applications": 4023,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Spesialis Pemasaran",
+        "vacancies": 495,
+        "applications": 493,
+        "placed": 7,
+        "fill_rate_pct": 1.4
+      },
+      {
+        "position": "Profesional Bidang Pendidikan Lainnya YTDL",
+        "vacancies": 415,
+        "applications": 7887,
+        "placed": 26,
+        "fill_rate_pct": 6.3
+      },
+      {
+        "position": "Peraga Penjualan",
+        "vacancies": 327,
+        "applications": 670,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Profesional Penjualan Produk Teknologi Komunikasi dan Informasi",
+        "vacancies": 251,
+        "applications": 425,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Kasir dan Petugas Tiket Lainnya",
+        "vacancies": 224,
+        "applications": 1167,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Manajer Penjualan dan Pemasaran Lainnya",
+        "vacancies": 208,
+        "applications": 1941,
+        "placed": 35,
+        "fill_rate_pct": 16.8
+      },
+      {
+        "position": "Pimpinan Organisasi Bidang Khusus Lainnya",
+        "vacancies": 208,
+        "applications": 913,
+        "placed": 1,
+        "fill_rate_pct": 0.5
+      },
+      {
+        "position": "Tenaga Penjual Grosir",
+        "vacancies": 201,
+        "applications": 101,
+        "placed": 94,
+        "fill_rate_pct": 46.8
+      },
+      {
+        "position": "Teller Bank dan YBDI Lainnya",
+        "vacancies": 173,
+        "applications": 1201,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      }
+    ],
+    "top_positions_by_applications": [
+      {
+        "position": "Profesional Bidang Pendidikan Lainnya YTDL",
+        "vacancies": 415,
+        "applications": 7887,
+        "placed": 26,
+        "fill_rate_pct": 6.3
+      },
+      {
+        "position": "Administrator Data",
+        "vacancies": 120,
+        "applications": 7851,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Sales Merchandiser",
+        "vacancies": 542,
+        "applications": 4023,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Manajer Penjualan dan Pemasaran Lainnya",
+        "vacancies": 208,
+        "applications": 1941,
+        "placed": 35,
+        "fill_rate_pct": 16.8
+      },
+      {
+        "position": "Tenaga Perkantoran Umum",
+        "vacancies": 3,
+        "applications": 1604,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Teller Bank dan YBDI Lainnya",
+        "vacancies": 173,
+        "applications": 1201,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Juru Tata Usaha Keuangan",
+        "vacancies": 17,
+        "applications": 1197,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Pedagang Melalui Telepon (Telemarketing)",
+        "vacancies": 36,
+        "applications": 1173,
+        "placed": 1,
+        "fill_rate_pct": 2.8
+      },
+      {
+        "position": "Kasir dan Petugas Tiket Lainnya",
+        "vacancies": 224,
+        "applications": 1167,
+        "placed": 0,
+        "fill_rate_pct": 0.0
+      },
+      {
+        "position": "Pekerja Penjualan YTDL Lainnya",
+        "vacancies": 53,
+        "applications": 1129,
+        "placed": 1,
+        "fill_rate_pct": 1.9
+      }
+    ],
+    "top_positions_by_placed": [
+      {
+        "position": "Tenaga Penjual Grosir",
+        "vacancies": 201,
+        "applications": 101,
+        "placed": 94,
+        "fill_rate_pct": 46.8
+      },
+      {
+        "position": "Pengajar Komputer",
+        "vacancies": 88,
+        "applications": 630,
+        "placed": 37,
+        "fill_rate_pct": 42.0
+      },
+      {
+        "position": "Manajer Penjualan dan Pemasaran Lainnya",
+        "vacancies": 208,
+        "applications": 1941,
+        "placed": 35,
+        "fill_rate_pct": 16.8
+      },
+      {
+        "position": "Profesional Bidang Pendidikan Lainnya YTDL",
+        "vacancies": 415,
+        "applications": 7887,
+        "placed": 26,
+        "fill_rate_pct": 6.3
+      },
+      {
+        "position": "Pengajar Teknologi Informasi Lainnya",
+        "vacancies": 82,
+        "applications": 179,
+        "placed": 19,
+        "fill_rate_pct": 23.2
+      },
+      {
+        "position": "Spesialis Pemasaran",
+        "vacancies": 495,
+        "applications": 493,
+        "placed": 7,
+        "fill_rate_pct": 1.4
+      },
+      {
+        "position": "Broker Komoditas Berjangka",
+        "vacancies": 100,
+        "applications": 318,
+        "placed": 3,
+        "fill_rate_pct": 3.0
+      },
+      {
+        "position": "Penagih Hutang",
+        "vacancies": 64,
+        "applications": 906,
+        "placed": 2,
+        "fill_rate_pct": 3.1
+      },
+      {
+        "position": "Perawat",
+        "vacancies": 30,
+        "applications": 236,
+        "placed": 2,
+        "fill_rate_pct": 6.7
+      },
+      {
+        "position": "Kurir, Pengantar Paket dan kuli Angkut Barang Lainnya",
+        "vacancies": 30,
+        "applications": 793,
+        "placed": 2,
+        "fill_rate_pct": 6.7
+      }
+    ]
+  },
+  "sector_stats": [
+    {
+      "sector": "Agriculture, Fisheries & Plantation",
+      "companies": 8,
+      "vacancies": 9,
+      "applications": 1142,
+      "competition_ratio": 126.9
+    },
+    {
+      "sector": "Apparel, Textile & Fashion",
+      "companies": 14,
+      "vacancies": 5,
+      "applications": 1812,
+      "competition_ratio": 362.4
+    },
+    {
+      "sector": "Automotive & Component",
+      "companies": 49,
+      "vacancies": 280,
+      "applications": 5206,
+      "competition_ratio": 18.6
+    },
+    {
+      "sector": "Banking & Financial Services",
+      "companies": 105,
+      "vacancies": 1717,
+      "applications": 16798,
+      "competition_ratio": 9.8
+    },
+    {
+      "sector": "Beauty & Wellness",
+      "companies": 7,
+      "vacancies": 25,
+      "applications": 1202,
+      "competition_ratio": 48.1
+    },
+    {
+      "sector": "Building Material & Sanitary",
+      "companies": 12,
+      "vacancies": 33,
+      "applications": 897,
+      "competition_ratio": 27.2
+    },
+    {
+      "sector": "Business Process Outsourcing (BPO)",
+      "companies": 54,
+      "vacancies": 479,
+      "applications": 5731,
+      "competition_ratio": 12.0
+    },
+    {
+      "sector": "Candy / Confectionery",
+      "companies": 1,
+      "vacancies": 0,
+      "applications": 32,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Comodities Trading",
+      "companies": 1,
+      "vacancies": 5,
+      "applications": 128,
+      "competition_ratio": 25.6
+    },
+    {
+      "sector": "Computer Software",
+      "companies": 1,
+      "vacancies": 0,
+      "applications": 120,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Conglomerate / Holding Company",
+      "companies": 7,
+      "vacancies": 29,
+      "applications": 235,
+      "competition_ratio": 8.1
+    },
+    {
+      "sector": "Consultancy (Business & Management)",
+      "companies": 17,
+      "vacancies": 337,
+      "applications": 1479,
+      "competition_ratio": 4.4
+    },
+    {
+      "sector": "Consultancy (IT & Technology Sciences)",
+      "companies": 3,
+      "vacancies": 2,
+      "applications": 253,
+      "competition_ratio": 126.5
+    },
+    {
+      "sector": "Consulting, Research & Legal Services",
+      "companies": 13,
+      "vacancies": 23,
+      "applications": 384,
+      "competition_ratio": 16.7
+    },
+    {
+      "sector": "Consumer Electronics, Appliance & Furnishing",
+      "companies": 19,
+      "vacancies": 183,
+      "applications": 1419,
+      "competition_ratio": 7.8
+    },
+    {
+      "sector": "Education & Training",
+      "companies": 81,
+      "vacancies": 79,
+      "applications": 1707,
+      "competition_ratio": 21.6
+    },
+    {
+      "sector": "Electronics Manufacturing",
+      "companies": 2,
+      "vacancies": 50,
+      "applications": 112,
+      "competition_ratio": 2.2
+    },
+    {
+      "sector": "Engineering, Procurement, Construction (EPC)",
+      "companies": 58,
+      "vacancies": 79,
+      "applications": 2811,
+      "competition_ratio": 35.6
+    },
+    {
+      "sector": "Entertainment",
+      "companies": 1,
+      "vacancies": 1,
+      "applications": 152,
+      "competition_ratio": 152.0
+    },
+    {
+      "sector": "Environmental & Facilities Services",
+      "companies": 8,
+      "vacancies": 229,
+      "applications": 412,
+      "competition_ratio": 1.8
+    },
+    {
+      "sector": "FMCG",
+      "companies": 8,
+      "vacancies": 696,
+      "applications": 3551,
+      "competition_ratio": 5.1
+    },
+    {
+      "sector": "Fertilizer & Pesticides",
+      "companies": 1,
+      "vacancies": 0,
+      "applications": 34,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Financial Technology",
+      "companies": 3,
+      "vacancies": 15,
+      "applications": 296,
+      "competition_ratio": 19.7
+    },
+    {
+      "sector": "Food & Beverage",
+      "companies": 69,
+      "vacancies": 352,
+      "applications": 4092,
+      "competition_ratio": 11.6
+    },
+    {
+      "sector": "Government, Non Profit & Public Facilities",
+      "companies": 5,
+      "vacancies": 12,
+      "applications": 177,
+      "competition_ratio": 14.8
+    },
+    {
+      "sector": "Healthcare & Pharmaceutical",
+      "companies": 54,
+      "vacancies": 152,
+      "applications": 2955,
+      "competition_ratio": 19.4
+    },
+    {
+      "sector": "Heavy Equipment & Industrial Machinery",
+      "companies": 5,
+      "vacancies": 1,
+      "applications": 676,
+      "competition_ratio": 676.0
+    },
+    {
+      "sector": "Hospitality, Travel & Tourism",
+      "companies": 60,
+      "vacancies": 211,
+      "applications": 4077,
+      "competition_ratio": 19.3
+    },
+    {
+      "sector": "IT & Telecommunication",
+      "companies": 38,
+      "vacancies": 453,
+      "applications": 4086,
+      "competition_ratio": 9.0
+    },
+    {
+      "sector": "IT / Computers-Hardware",
+      "companies": 0,
+      "vacancies": 1,
+      "applications": 59,
+      "competition_ratio": 59.0
+    },
+    {
+      "sector": "Industrial Goods & Chemical",
+      "companies": 11,
+      "vacancies": 2,
+      "applications": 1522,
+      "competition_ratio": 761.0
+    },
+    {
+      "sector": "Insurance",
+      "companies": 7,
+      "vacancies": 6,
+      "applications": 593,
+      "competition_ratio": 98.8
+    },
+    {
+      "sector": "Jewellry & Luxury Goods",
+      "companies": 0,
+      "vacancies": 4,
+      "applications": 106,
+      "competition_ratio": 26.5
+    },
+    {
+      "sector": "Leather",
+      "companies": 0,
+      "vacancies": 0,
+      "applications": 97,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Leisure",
+      "companies": 1,
+      "vacancies": 6,
+      "applications": 1,
+      "competition_ratio": 0.2
+    },
+    {
+      "sector": "Manufaktur",
+      "companies": 37,
+      "vacancies": 81,
+      "applications": 12332,
+      "competition_ratio": 152.2
+    },
+    {
+      "sector": "Mechanical / Electrical",
+      "companies": 26,
+      "vacancies": 2,
+      "applications": 377,
+      "competition_ratio": 188.5
+    },
+    {
+      "sector": "Media, Entertainment & Advertising",
+      "companies": 20,
+      "vacancies": 19,
+      "applications": 676,
+      "competition_ratio": 35.6
+    },
+    {
+      "sector": "Mining, Oil & Gas",
+      "companies": 12,
+      "vacancies": 11,
+      "applications": 3765,
+      "competition_ratio": 342.3
+    },
+    {
+      "sector": "Natural Resources Processing",
+      "companies": 1,
+      "vacancies": 0,
+      "applications": 144,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Natural Resources, Others",
+      "companies": 3,
+      "vacancies": 0,
+      "applications": 120,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Not specified",
+      "companies": 27,
+      "vacancies": 93,
+      "applications": 2634,
+      "competition_ratio": 28.3
+    },
+    {
+      "sector": "Other Manufacturers",
+      "companies": 17,
+      "vacancies": 18,
+      "applications": 4166,
+      "competition_ratio": 231.4
+    },
+    {
+      "sector": "Other Services",
+      "companies": 71,
+      "vacancies": 172,
+      "applications": 2517,
+      "competition_ratio": 14.6
+    },
+    {
+      "sector": "Paper & Forestry Product",
+      "companies": 0,
+      "vacancies": 0,
+      "applications": 153,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Printing & Publishing",
+      "companies": 8,
+      "vacancies": 25,
+      "applications": 1087,
+      "competition_ratio": 43.5
+    },
+    {
+      "sector": "Printing and Packaging",
+      "companies": 1,
+      "vacancies": 5,
+      "applications": 168,
+      "competition_ratio": 33.6
+    },
+    {
+      "sector": "Real Estate & Property",
+      "companies": 19,
+      "vacancies": 64,
+      "applications": 1289,
+      "competition_ratio": 20.1
+    },
+    {
+      "sector": "Removals",
+      "companies": 0,
+      "vacancies": 0,
+      "applications": 0,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Restaurant & Food Services",
+      "companies": 44,
+      "vacancies": 154,
+      "applications": 788,
+      "competition_ratio": 5.1
+    },
+    {
+      "sector": "Retail & Wholesale Trading",
+      "companies": 74,
+      "vacancies": 1449,
+      "applications": 6231,
+      "competition_ratio": 4.3
+    },
+    {
+      "sector": "Science & Technology",
+      "companies": 0,
+      "vacancies": 0,
+      "applications": 97,
+      "competition_ratio": null
+    },
+    {
+      "sector": "Shipping",
+      "companies": 5,
+      "vacancies": 17,
+      "applications": 387,
+      "competition_ratio": 22.8
+    },
+    {
+      "sector": "Shoes",
+      "companies": 1,
+      "vacancies": 9,
+      "applications": 278,
+      "competition_ratio": 30.9
+    },
+    {
+      "sector": "Tobacco & Cigarettes",
+      "companies": 1,
+      "vacancies": 1,
+      "applications": 166,
+      "competition_ratio": 166.0
+    },
+    {
+      "sector": "Trading",
+      "companies": 25,
+      "vacancies": 263,
+      "applications": 222,
+      "competition_ratio": 0.8
+    },
+    {
+      "sector": "Transportation & Logistic",
+      "companies": 42,
+      "vacancies": 349,
+      "applications": 3715,
+      "competition_ratio": 10.6
+    },
+    {
+      "sector": "Utilities & Energy",
+      "companies": 1,
+      "vacancies": 1,
+      "applications": 449,
+      "competition_ratio": 449.0
+    }
+  ],
+  "position_stats": [
+    {
+      "position": "Mekanik Peralatan Pendingin Udara",
+      "vacancies": 2,
+      "applications": 21,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Mekanik dan Pemasang Peralatan Listrik Lainnya",
+      "vacancies": 4,
+      "applications": 106,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Lembaga Asuransi",
+      "vacancies": 1,
+      "applications": 14,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Guru Kursus Bahasa Lainnya",
+      "vacancies": 2,
+      "applications": 19,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Teknologi Rekayasa Telekomunikasi",
+      "vacancies": 1,
+      "applications": 163,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Chef",
+      "vacancies": 18,
+      "applications": 144,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Mekanik dan Tukang Reparasi Mobil",
+      "vacancies": 7,
+      "applications": 156,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Apoteker",
+      "vacancies": 11,
+      "applications": 128,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pekerja Pengelasan",
+      "vacancies": 41,
+      "applications": 217,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pembuat Roti, Kue dan Kembang Gula Lainnya",
+      "vacancies": 17,
+      "applications": 176,
+      "placed": 1,
+      "fill_rate_pct": 5.9
+    },
+    {
+      "position": "Juru Tata Usaha Produksi",
+      "vacancies": 1,
+      "applications": 142,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pakar Sumber Daya Manusia",
+      "vacancies": 152,
+      "applications": 535,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Farmasi",
+      "vacancies": 10,
+      "applications": 59,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Peraga Penjualan",
+      "vacancies": 327,
+      "applications": 670,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengajar Komputer",
+      "vacancies": 88,
+      "applications": 630,
+      "placed": 37,
+      "fill_rate_pct": 42.0
+    },
+    {
+      "position": "Manajer Penjualan",
+      "vacancies": 61,
+      "applications": 310,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Teknik Listrik (Umum)",
+      "vacancies": 2,
+      "applications": 140,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Operasi Teknologi Informasi dan Komunikasi Lainnya",
+      "vacancies": 11,
+      "applications": 240,
+      "placed": 1,
+      "fill_rate_pct": 9.1
+    },
+    {
+      "position": "Pemotong Daging",
+      "vacancies": 1,
+      "applications": 7,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Kasir Toko",
+      "vacancies": 48,
+      "applications": 549,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Visual Merchandiser",
+      "vacancies": 2,
+      "applications": 22,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengawas Keuangan",
+      "vacancies": 3,
+      "applications": 135,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Guru Bahasa Asing",
+      "vacancies": 8,
+      "applications": 161,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Penagih Hutang",
+      "vacancies": 64,
+      "applications": 906,
+      "placed": 2,
+      "fill_rate_pct": 3.1
+    },
+    {
+      "position": "Pengawas Kesehatan dan Keselamatan Kerja",
+      "vacancies": 1,
+      "applications": 789,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Statistik, Keuangan dan Asuransi Lainnya",
+      "vacancies": 14,
+      "applications": 98,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Teknik Mekanikal Lainnya",
+      "vacancies": 1,
+      "applications": 296,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengelola Toko",
+      "vacancies": 5,
+      "applications": 129,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Teknik Pemanasan, Ventilasi dan Pendinginan",
+      "vacancies": 2,
+      "applications": 0,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Sumber Daya Manusia Lainnya",
+      "vacancies": 1,
+      "applications": 191,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pelayan Dapur",
+      "vacancies": 1,
+      "applications": 46,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Profesional Personalia dan Karir Lainnya",
+      "vacancies": 4,
+      "applications": 327,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teller Bank dan YBDI Lainnya",
+      "vacancies": 173,
+      "applications": 1201,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Hotel Bintang",
+      "vacancies": 2,
+      "applications": 93,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Perwakilan Penjualan Komersial Lainnya",
+      "vacancies": 48,
+      "applications": 705,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Pengembangan Produk",
+      "vacancies": 6,
+      "applications": 100,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Penagih Tagihan dan Rekening",
+      "vacancies": 38,
+      "applications": 407,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tenaga Penjual Grosir",
+      "vacancies": 201,
+      "applications": 101,
+      "placed": 94,
+      "fill_rate_pct": 46.8
+    },
+    {
+      "position": "Buruh Industri Pengolahan Lainnya",
+      "vacancies": 6,
+      "applications": 1119,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Analis Sistem Lainnya",
+      "vacancies": 1,
+      "applications": 87,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Operator Mesin Pemotong dan Pengolah Batu",
+      "vacancies": 1,
+      "applications": 77,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengajar Teknologi Informasi Lainnya",
+      "vacancies": 82,
+      "applications": 179,
+      "placed": 19,
+      "fill_rate_pct": 23.2
+    },
+    {
+      "position": "Tenaga Tata Usaha Tiket (Travel)",
+      "vacancies": 2,
+      "applications": 196,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Optometrist",
+      "vacancies": 10,
+      "applications": 28,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Teknik Listrik Lainnya",
+      "vacancies": 3,
+      "applications": 577,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Perancang Grafis",
+      "vacancies": 1,
+      "applications": 49,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Operator Komputer",
+      "vacancies": 110,
+      "applications": 478,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Peraga Penjualan Lainnya",
+      "vacancies": 41,
+      "applications": 238,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengemudi Truk Berat",
+      "vacancies": 2,
+      "applications": 420,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Supervisor Industri Pengolahan Lainnya",
+      "vacancies": 2,
+      "applications": 179,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Teknik Mesin",
+      "vacancies": 3,
+      "applications": 470,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha YTDL Lainnya",
+      "vacancies": 1,
+      "applications": 119,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Broker Komoditas Berjangka",
+      "vacancies": 100,
+      "applications": 318,
+      "placed": 3,
+      "fill_rate_pct": 3.0
+    },
+    {
+      "position": "Manajer Jasa Kebersihan",
+      "vacancies": 1,
+      "applications": 163,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Supervisor Kantor Lainnya",
+      "vacancies": 7,
+      "applications": 609,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Teknik Elektronik",
+      "vacancies": 2,
+      "applications": 272,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pekerja Pengembangan Masyarakat",
+      "vacancies": 3,
+      "applications": 210,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Regional/Wilayah",
+      "vacancies": 12,
+      "applications": 118,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Rekayasa (Produksi)",
+      "vacancies": 3,
+      "applications": 80,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengemudi Sepeda Motor",
+      "vacancies": 10,
+      "applications": 115,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Profesional Penjualan Produk Teknologi Komunikasi dan Informasi",
+      "vacancies": 251,
+      "applications": 425,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Janitor (Petugas Kebersihan Gedung)",
+      "vacancies": 50,
+      "applications": 33,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Perancang Grafis dan Multimedia Lainnya",
+      "vacancies": 2,
+      "applications": 147,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Supervisor Administrasi",
+      "vacancies": 1,
+      "applications": 196,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Pendukung Jaringan",
+      "vacancies": 1,
+      "applications": 76,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pembantu Rumah Tangga",
+      "vacancies": 54,
+      "applications": 19,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pemelihara/ Pengelola Gedung",
+      "vacancies": 1,
+      "applications": 68,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Petugas Kredit dan Pinjaman Lainnya",
+      "vacancies": 56,
+      "applications": 585,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Produksi Lainnya",
+      "vacancies": 22,
+      "applications": 735,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tenaga Kebersihan Kantor",
+      "vacancies": 12,
+      "applications": 385,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Hukum (Selain Pengacara dan Hakim)",
+      "vacancies": 1,
+      "applications": 130,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Broker",
+      "vacancies": 1,
+      "applications": 73,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Analis Manajemen dan Organisasi Lainnya",
+      "vacancies": 1,
+      "applications": 182,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengajar Software",
+      "vacancies": 152,
+      "applications": 572,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Penagih Hutang dan YBDI Lainnya",
+      "vacancies": 5,
+      "applications": 127,
+      "placed": 1,
+      "fill_rate_pct": 20.0
+    },
+    {
+      "position": "Pengelola dan Perancang Database Lainnya",
+      "vacancies": 5,
+      "applications": 26,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Profesional Hukum YTDL",
+      "vacancies": 1,
+      "applications": 63,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Administrasi Keuangan",
+      "vacancies": 5,
+      "applications": 326,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Administrasi",
+      "vacancies": 1,
+      "applications": 352,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Asisten dan Pengawas Kesehatan Lingkungan dan Pekerjaan Lainnya",
+      "vacancies": 10,
+      "applications": 258,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Masak",
+      "vacancies": 2,
+      "applications": 197,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Sales Merchandiser",
+      "vacancies": 542,
+      "applications": 4023,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tenaga penjualan di Rental",
+      "vacancies": 6,
+      "applications": 227,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Petugas Entri Pembayaran",
+      "vacancies": 1,
+      "applications": 37,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Profesional Bidang Pendidikan Lainnya YTDL",
+      "vacancies": 415,
+      "applications": 7887,
+      "placed": 26,
+      "fill_rate_pct": 6.3
+    },
+    {
+      "position": "Tenaga Perkantoran Umum",
+      "vacancies": 3,
+      "applications": 1604,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Agen Pembelian",
+      "vacancies": 40,
+      "applications": 362,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Pelayanan Bisnis dan Administrasi Bisnis YTDL",
+      "vacancies": 2,
+      "applications": 169,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Analisis Riset Operasi (Quality Control Management)",
+      "vacancies": 2,
+      "applications": 601,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Desainer Multimedia",
+      "vacancies": 2,
+      "applications": 109,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Sekretaris",
+      "vacancies": 3,
+      "applications": 672,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Dealer dan Broker (Pialang), Sekuritas dan Keuangan Lainnya",
+      "vacancies": 101,
+      "applications": 37,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pedagang Melalui Telepon (Telemarketing)",
+      "vacancies": 36,
+      "applications": 1173,
+      "placed": 1,
+      "fill_rate_pct": 2.8
+    },
+    {
+      "position": "Operator Forklift",
+      "vacancies": 10,
+      "applications": 217,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Kasir dan Petugas Tiket Lainnya",
+      "vacancies": 224,
+      "applications": 1167,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengemudi Van/Mobil Box",
+      "vacancies": 6,
+      "applications": 105,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Layanan Hukum",
+      "vacancies": 1,
+      "applications": 3,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Teknik Mesin (Umum)",
+      "vacancies": 1,
+      "applications": 237,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Administrator Website",
+      "vacancies": 1,
+      "applications": 15,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Mekanik dan Tukang Reparasi Kendaraan Bermotor Lainnya",
+      "vacancies": 2,
+      "applications": 216,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Akuntansi",
+      "vacancies": 4,
+      "applications": 412,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pekerja Pembongkaran",
+      "vacancies": 2,
+      "applications": 152,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Asisten Apoteker",
+      "vacancies": 10,
+      "applications": 105,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Operator Layanan Penjawab",
+      "vacancies": 2,
+      "applications": 87,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Teknik Sipil Lainnya",
+      "vacancies": 3,
+      "applications": 54,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Operator Mesin Produk Karton",
+      "vacancies": 1,
+      "applications": 114,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Asisten Juru Masak",
+      "vacancies": 100,
+      "applications": 85,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pejabat Pembuat Peraturan Perundang-undangan Lainnya",
+      "vacancies": 99,
+      "applications": 106,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Teknik Mekanis Lainnya",
+      "vacancies": 6,
+      "applications": 516,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pelayan Toko",
+      "vacancies": 113,
+      "applications": 1069,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Keuangan",
+      "vacancies": 17,
+      "applications": 1197,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Pengiriman dan Penyortiran Surat Lainnya",
+      "vacancies": 3,
+      "applications": 264,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Penjualan dan Pemasaran Lainnya",
+      "vacancies": 208,
+      "applications": 1941,
+      "placed": 35,
+      "fill_rate_pct": 16.8
+    },
+    {
+      "position": "Profesional Kebijakan Administrasi Lainnya",
+      "vacancies": 1,
+      "applications": 330,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Arsiparis dan Kurator Lainnya",
+      "vacancies": 1,
+      "applications": 43,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Jasa Lainnya YTDL",
+      "vacancies": 1,
+      "applications": 93,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Paralegal",
+      "vacancies": 1,
+      "applications": 139,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Terapis Pijat",
+      "vacancies": 20,
+      "applications": 56,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Buruh Pengontrol Barang",
+      "vacancies": 1,
+      "applications": 81,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Perawat",
+      "vacancies": 30,
+      "applications": 236,
+      "placed": 2,
+      "fill_rate_pct": 6.7
+    },
+    {
+      "position": "Pembuat Kue",
+      "vacancies": 2,
+      "applications": 12,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Konsultan Bisnis",
+      "vacancies": 16,
+      "applications": 381,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Restoran",
+      "vacancies": 1,
+      "applications": 118,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengemudi Mobil, Taksi dan Van Lainnya",
+      "vacancies": 15,
+      "applications": 65,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tenaga Kebersihan Hotel",
+      "vacancies": 2,
+      "applications": 100,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Teknik Penerbangan",
+      "vacancies": 4,
+      "applications": 78,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pramuwisata Lainnya",
+      "vacancies": 1,
+      "applications": 84,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Analis Bisnis (TI)",
+      "vacancies": 2,
+      "applications": 243,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Canvasser",
+      "vacancies": 1,
+      "applications": 78,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Spesialis Pemasaran",
+      "vacancies": 495,
+      "applications": 493,
+      "placed": 7,
+      "fill_rate_pct": 1.4
+    },
+    {
+      "position": "Manajer Kebijakan dan Perencanaan Lainnya",
+      "vacancies": 2,
+      "applications": 61,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengemudi Mobil",
+      "vacancies": 12,
+      "applications": 315,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Operator Pengolahan Limbah Padat",
+      "vacancies": 1,
+      "applications": 2,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Profesional Pelatihan dan Pengembangan Staf Lainnya",
+      "vacancies": 6,
+      "applications": 330,
+      "placed": 1,
+      "fill_rate_pct": 16.7
+    },
+    {
+      "position": "Ilmuwan Komputer",
+      "vacancies": 1,
+      "applications": 39,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pramusaji",
+      "vacancies": 4,
+      "applications": 241,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pekerja Kasar Lainnya",
+      "vacancies": 1,
+      "applications": 217,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Buruh Penata Barang Lainnya",
+      "vacancies": 5,
+      "applications": 40,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pekerja Pengolahan Lainnya YTDL Lainnya",
+      "vacancies": 1,
+      "applications": 97,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Petugas Pembukuan",
+      "vacancies": 1,
+      "applications": 76,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Administrator Data",
+      "vacancies": 120,
+      "applications": 7851,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Sumber Daya Manusia",
+      "vacancies": 3,
+      "applications": 415,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Spesialis Keamanan (TIK)",
+      "vacancies": 18,
+      "applications": 13,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Petugas Pelatihan",
+      "vacancies": 1,
+      "applications": 47,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Supervisor Kasir/ Checkout Supervisor",
+      "vacancies": 2,
+      "applications": 37,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Supervisor Toko Lainnya",
+      "vacancies": 13,
+      "applications": 421,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Profesional Periklanan dan Pemasaran Lainnya",
+      "vacancies": 26,
+      "applications": 807,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Profesional Database dan Jaringan YTDL",
+      "vacancies": 1,
+      "applications": 94,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Supervisor Konstruksi Lainnya",
+      "vacancies": 2,
+      "applications": 187,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengawas Konstruksi Bangunan",
+      "vacancies": 4,
+      "applications": 109,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Personalia Lainnya",
+      "vacancies": 1,
+      "applications": 209,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pencuci Piring",
+      "vacancies": 1,
+      "applications": 14,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Kurir, Pengantar Paket dan kuli Angkut Barang Lainnya",
+      "vacancies": 30,
+      "applications": 793,
+      "placed": 2,
+      "fill_rate_pct": 6.7
+    },
+    {
+      "position": "Manajer Keuangan Lainnya",
+      "vacancies": 3,
+      "applications": 240,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Agen Asuransi",
+      "vacancies": 1,
+      "applications": 38,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Perwakilan Penjualan (Produk Medis dan Farmasi)",
+      "vacancies": 4,
+      "applications": 305,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tenaga Kebersihan Lainnya",
+      "vacancies": 2,
+      "applications": 58,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Petugas Konter Layanan Makanan Lainnya",
+      "vacancies": 2,
+      "applications": 67,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Akuntansi dan Pembukuan Lainnya",
+      "vacancies": 1,
+      "applications": 386,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Akuntan",
+      "vacancies": 2,
+      "applications": 432,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Kolektor Sumbangan",
+      "vacancies": 35,
+      "applications": 295,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Teknik Sipil Lainnya",
+      "vacancies": 3,
+      "applications": 179,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Auditor",
+      "vacancies": 10,
+      "applications": 815,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Mekanik dan Tukang Reparasi Sepeda Motor",
+      "vacancies": 1,
+      "applications": 20,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Operator Mesin Penyelesaian, Penyepuhan dan Pelapisan Logam Lainnya",
+      "vacancies": 1,
+      "applications": 166,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengawas Kebersihan dan Kerumahtanggaan di Kantor, Hotel dan Bangunan Lainnya",
+      "vacancies": 2,
+      "applications": 39,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Penguji Kualitas Produk (Selain Produk Makanan dan Minuman)",
+      "vacancies": 1,
+      "applications": 147,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Akuntan Pajak",
+      "vacancies": 2,
+      "applications": 402,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Pendukung Penggunaan Teknologi Informasi dan Komunikasi Lainnya",
+      "vacancies": 3,
+      "applications": 160,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Resepsionis Lainnya",
+      "vacancies": 1,
+      "applications": 209,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Gudang",
+      "vacancies": 1,
+      "applications": 175,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Konsultan Manajemen",
+      "vacancies": 1,
+      "applications": 334,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Supervisor Departement Store",
+      "vacancies": 21,
+      "applications": 302,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Resepsionis Hotel",
+      "vacancies": 9,
+      "applications": 635,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tenaga Tata Usaha Informasi Pusat Kontak",
+      "vacancies": 3,
+      "applications": 60,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Analis Keuangan Lainnya",
+      "vacancies": 3,
+      "applications": 284,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Penyedia Pembelian (Purchasing Merchandiser)",
+      "vacancies": 2,
+      "applications": 346,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Gambar Teknik/ Drafter/Operator CAD",
+      "vacancies": 4,
+      "applications": 378,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Perwakilan Penjualan (Produk Industri)",
+      "vacancies": 47,
+      "applications": 1019,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Baby Sitter",
+      "vacancies": 60,
+      "applications": 12,
+      "placed": 1,
+      "fill_rate_pct": 1.7
+    },
+    {
+      "position": "Instruktur Pelayanan",
+      "vacancies": 1,
+      "applications": 263,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Pusat Konferensi",
+      "vacancies": 1,
+      "applications": 29,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pekerja Pertanian Tanaman Campuran (Tumpang Sari) Lainnya",
+      "vacancies": 2,
+      "applications": 9,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tenaga Penjual Ritel",
+      "vacancies": 33,
+      "applications": 472,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Juru Tata Usaha Pergudangan Lainnya",
+      "vacancies": 1,
+      "applications": 476,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Operator Mesin Pemecah Bijih Mineral dan Batu",
+      "vacancies": 1,
+      "applications": 71,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Produksi dan Operasional Industri Pengolahan",
+      "vacancies": 1,
+      "applications": 111,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Manajer Perekrutan",
+      "vacancies": 103,
+      "applications": 398,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tutor (Pendidikan Khusus)",
+      "vacancies": 15,
+      "applications": 136,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Penguji dan Penilai Kualitas Produk (Selain Produk Makanan dan Minuman) Lainnya",
+      "vacancies": 1,
+      "applications": 317,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Petugas Parkir",
+      "vacancies": 1,
+      "applications": 49,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Konsultan Keuangan dan Investasi Lainnya",
+      "vacancies": 1,
+      "applications": 113,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Asisten Sumber Daya Manusia",
+      "vacancies": 1,
+      "applications": 372,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Programmer Multimedia",
+      "vacancies": 1,
+      "applications": 81,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teller Bank",
+      "vacancies": 62,
+      "applications": 681,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Asisten Penjualan Toko Lainnya",
+      "vacancies": 73,
+      "applications": 578,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Teknisi Jaringan dan Sistem Komputer Lainnya",
+      "vacancies": 6,
+      "applications": 437,
+      "placed": 1,
+      "fill_rate_pct": 16.7
+    },
+    {
+      "position": "Manajer Pemasaran",
+      "vacancies": 50,
+      "applications": 373,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Administrator Database",
+      "vacancies": 2,
+      "applications": 1079,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Kimia Analitik",
+      "vacancies": 1,
+      "applications": 46,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Seniman Digital",
+      "vacancies": 1,
+      "applications": 99,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pimpinan Organisasi Bidang Khusus Lainnya",
+      "vacancies": 208,
+      "applications": 913,
+      "placed": 1,
+      "fill_rate_pct": 0.5
+    },
+    {
+      "position": "Desainer dan Dekorasi Interior Lainnya",
+      "vacancies": 7,
+      "applications": 54,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Pemetaan dan Surveyor Lainnya",
+      "vacancies": 15,
+      "applications": 289,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Tenaga Tata Usaha Informasi Pelanggan YTDL",
+      "vacancies": 4,
+      "applications": 569,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Agen Real Estate",
+      "vacancies": 2,
+      "applications": 38,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Analis Database",
+      "vacancies": 10,
+      "applications": 201,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pekerja Serbaguna Hotel",
+      "vacancies": 3,
+      "applications": 55,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Petugas Pemadam Kebakaran Lainnya",
+      "vacancies": 1,
+      "applications": 9,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Ahli Teknik Konstruksi Bangunan",
+      "vacancies": 1,
+      "applications": 83,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pengurus Kerumahtanggaan/Housekeeping (Hotel)",
+      "vacancies": 4,
+      "applications": 79,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Administrator Sistem",
+      "vacancies": 5,
+      "applications": 114,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Penjaga Keamanan",
+      "vacancies": 22,
+      "applications": 430,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Pekerja Penjualan YTDL Lainnya",
+      "vacancies": 53,
+      "applications": 1129,
+      "placed": 1,
+      "fill_rate_pct": 1.9
+    },
+    {
+      "position": "Asisten Pribadi",
+      "vacancies": 1,
+      "applications": 20,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    },
+    {
+      "position": "Supervisor Pertambangan Lainnya",
+      "vacancies": 2,
+      "applications": 212,
+      "placed": 0,
+      "fill_rate_pct": 0.0
+    }
+  ]
+}
