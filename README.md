@@ -1,58 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Data Ketenagakerjaan & Layanan Penempatan — Bidang Penta Disnaker Kota Makassar
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem informasi pelaporan ketenagakerjaan, bursa lowongan kerja, penempatan tenaga kerja (AKL, AKAD, AKAN/PMI, AKSUS), serta pemantauan Bursa Kerja Khusus (BKK) untuk **Bidang Penempatan Tenaga Kerja dan Perluasan Kesempatan Kerja (Penta), Dinas Ketenagakerjaan Kota Makassar**.
 
-## About Laravel
+> **Catatan Penamaan & HAKI:** Branch pengembangan aktif berada di `laravel-sksu`. Penyesuaian nama resmi aplikasi pengganti label *SKSU* sedang disiapkan sebelum proses pendaftaran Hak Kekayaan Intelektual (HAKI).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi yang Digunakan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** Laravel (PHP 8.2+)
+- **Frontend:** Blade Template, Tailwind CSS, Alpine.js, Chart.js
+- **Database:** MySQL 8.x (via Laragon)
+- **Bundler:** Vite & NPM
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Prasyarat Lingkungan (Local Setup)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pastikan perangkat sudah terpasang:
+1. **Laragon** (Apache + MySQL aktif)
+2. **PHP** >= 8.2 & **Composer**
+3. **Node.js** & **NPM**
+4. **Git**
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Panduan Instalasi untuk Anggota Tim
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### 1. Clone Repositori & Pindah ke Branch Kerja
 ```bash
-composer require laravel/boost --dev
+git clone [https://github.com/suyad20/RancangPortalDataKetenagakerjaanMakassarCopy.git](https://github.com/suyad20/RancangPortalDataKetenagakerjaanMakassarCopy.git)
+cd RancangPortalDataKetenagakerjaanMakassarCopy
+git checkout laravel-sksu
+git pull origin laravel-sksu
 
-php artisan boost:install
-```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. Install Dependency PHP & Frontend
 
-## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Code of Conduct
+Bash
+composer install
+npm install
+npm run build
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
+3. Konfigurasi File .env
+Salin file .env.example menjadi .env, lalu generate application key:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Bash
+cp .env.example .env
+php artisan key:generate
+
+
+Pastikan pengaturan database di dalam .env sesuai dengan MySQL Laragon:
+
+
+
+Code snippet
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sksu_makassar
+DB_USERNAME=root
+DB_PASSWORD=
+
+
+4. Setup Database (Pilih Salah Satu Cara)
+Cara A — Import File SQL (Direkomendasikan, Data & Akun Langsung Lengkap)
+Nyalakan Apache dan MySQL di Laragon.
+Buka phpMyAdmin (http://localhost/phpmyadmin).
+Klik New / Baru, buat database bernama sksu_makassar (Collation: utf8mb4_unicode_ci), lalu klik nama database sksu_makassar hingga terpilih.
+Masuk ke tab Import → pilih file database/sksu_makassar.sql → klik Import / Go.
+Cara B — Lewat Artisan Migration & Seeder
+Jika sudah membuat database kosong sksu_makassar di phpMyAdmin/HeidiSQL, jalankan:
+
+
+
+Bash
+php artisan migrate:fresh --seed --seeder=RealData2026Seeder
+
+
+(Catatan: Jika memakai Cara B, pastikan tabel users juga sudah terisi akun admin).
+5. Jalankan Aplikasi
+Buka melalui Virtual Host Laragon (misal http://sksu-makassar.test) atau jalankan server lokal:
+
+
+
+Bash
+php artisan serve
+
+
+Akses di browser melalui http://127.0.0.1:8000.
+Akun Login Dashboard (/monitoring)
+Gunakan akun berikut untuk mengakses halaman verifikasi dan monitoring Bidang Penta (tersedia otomatis jika menggunakan database/sksu_makassar.sql):
+Role
+Email
+Hak Akses
+Super Admin
+superadmin@disnaker.makassarkota.go.id
+Verifikasi laporan, revisi, export CSV, cetak, dan persetujuan perubahan data profil NIB
+Admin Penta
+verifikator@disnaker.makassarkota.go.id
+Verifikasi laporan masuk, catatan revisi, export CSV, dan cetak laporan
+
+(Untuk password default, Admin itu penta123 trus Super Admin itu admin123).
+Fitur Utama Sistem
+Formulir Pelaporan Terpadu & Auto-Fill NIB: Pencarian otomatis profil perusahaan/lembaga berdasarkan NIB/Nomor Tanda Daftar sehingga pelapor tidak perlu mengetik ulang data induk.
+Multi-Kategori Laporan Bidang Penta:
+Pelaporan Tenaga Kerja Perusahaan (Lokal, TKA, Disabilitas)
+Lowongan Kerja Multi-Posisi (rincian per jabatan, gender, pendidikan, dan inklusi disabilitas)
+Penempatan Dalam Negeri (AKL & AKAD) dengan dropdown wilayah bertingkat (Provinsi → Kabupaten/Kota → Kecamatan → Kelurahan)
+Penempatan Luar Negeri / PMI (AKAN) lengkap dengan Negara Tujuan, Skema Program (G to G, SSW, P to P, dll.), Nama P3MI, dan Kategori Sektor
+Penempatan Inklusi Disabilitas (AKSUS)
+Laporan Alumni & 8 Instrumen Pemantauan BKK
+Dashboard Monitoring & Analitik 2026 (/monitoring):
+Grafik perbandingan lowongan vs realisasi penempatan, sebaran jalur penempatan, 7 saluran layanan IPK (Visit Perusahaan, Job Fair, Walk-in Interview, BKK, CPMI/P3MI, SiapKerja, Koperasi/UMKM), dan statistik sektor usaha.
+Panel pencarian data rekap 58 Sektor & 216 Jabatan (Jan–Sept 2026).
+Alur verifikasi status (Menunggu, Terverifikasi, Perlu Revisi), modal detail laporan, Export CSV (Excel), dan Cetak Laporan.
+Aturan Git Tim
+Selalu bekerja di branch laravel-sksu (jangan push ke main karena main menyimpan arsip prototipe awal).
+Biasakan git pull origin laravel-sksu sebelum mulai ngoding agar tidak terjadi konflik file.
+Jangan pernah menghapus .env dari .gitignore atau meng-upload file .env ke GitHub.
+
+Kalau sudah selesai atau ada kalian tambahkan terus mau kalian push ke Github
+Masukkan ini di terminal
+
+git add .
+git commit -m "apa yang kalian tambahkan atau ubah"
+git push origin laravel-sksu
+
+
